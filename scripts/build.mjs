@@ -87,6 +87,15 @@ await fs.writeFile(path.join(OUT, "data", "content.json"), JSON.stringify(bundle
 
 const photos = await processMedia();
 
+// 404 page: point its <base> at wherever the site lives
+// (e.g. /ACS-Apex-Club-Website/ on GitHub Pages, or / with a custom domain)
+const base = (process.env.BASE_PATH || "").replace(/\/+$/, "") + "/";
+const notFound = path.join(OUT, "404.html");
+if (await exists(notFound)) {
+  const html = await fs.readFile(notFound, "utf8");
+  await fs.writeFile(notFound, html.replace('<base href="/">', `<base href="${base}">`));
+}
+
 // Warn about photos that are referenced but missing
 const refs = JSON.stringify(bundle).match(/"\/media\/[^"]+"/g) || [];
 for (const r of new Set(refs)) {

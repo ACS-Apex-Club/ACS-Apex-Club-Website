@@ -6,7 +6,7 @@ Plain HTML/CSS/JS, hosted free on **GitHub Pages**, edited with **Pages CMS** (a
 ## Editing (no code)
 
 1. Go to **https://app.pagescms.org** and sign in with GitHub.
-2. Open **acsapexclub.github.io** (or whatever the repo is called).
+2. Open **ACS-Apex-Club / ACS-Apex-Club-Website**.
 3. Pick what to edit in the sidebar (Recipes, Workouts, Events, Announcements, Photo gallery, Team, Guides, Site settings), fill in the form, upload photos, and click **Save**.
 4. The site updates in about **1 minute**. To watch it, open the repo's **Actions** tab.
 
