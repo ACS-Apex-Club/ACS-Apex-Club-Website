@@ -35,10 +35,10 @@ File name: `YYYY-MM-DD-slug-of-title.json` (date = the announcement's date).
 | `date` (required) | `YYYY-MM-DD`. Usually today in Amman. Newest shows first. |
 | `text` | One or two sentences: what, when, where, what to do. |
 | `image` | Optional photo, shown beside it (opens large on tap). |
-| `link` | Optional "Read more →": a site page (`live.html`, `train.html#padel-performance`) or a full `https://` link (a Google Form, Instagram post). |
+| `link` | Optional "Read more →": a site page (`index.html#events`, `athletes.html#padel-performance`) or a full `https://` link (a Google Form, Instagram post). |
 | `pinned` | `true` = shows on the **home page** ("Latest announcements", up to 3 pinned, newest first). If nothing is pinned, home shows the 3 newest. |
 
-Shows on: Live page → Announcements (all, newest first): `SITE/live.html#news`.
+Shows on: Home → "Announcements": `SITE/index.html#news`. Pinned ones first, then newest; the first 4 show, older ones fold under "Older announcements".
 Home → Latest announcements (pinned ones).
 
 Order within the same day: entries with the same `date` keep file-name
@@ -51,7 +51,7 @@ report rather than faking a date.
   "title": "Padel registration is open",
   "date": "2027-01-14",
   "text": "Find a partner and sign up for the End-of-Year Padel Tournament. Spots are limited to 16 teams.",
-  "link": "live.html#end-of-year-padel-tournament",
+  "link": "index.html#end-of-year-padel-tournament",
   "pinned": true,
   "image": ""
 }
@@ -70,7 +70,7 @@ Usual requests:
 ## Events & tournaments: `content/events/`
 
 File name: `slug-of-title.json`. The file name is the event's link:
-`SITE/live.html#<file-name-without-.json>`.
+`SITE/index.html#<file-name-without-.json>` (events live on the Home page; there is no separate Live page any more).
 
 | Field | What it is |
 |---|---|
@@ -89,9 +89,10 @@ File name: `slug-of-title.json`. The file name is the event's link:
 | `matches` | List of `{ round, time, court, teamA, teamB, score, status }`; match `status` is `upcoming`, `live` or `final`. Shown as a scores table. |
 | `results` | Recap after the event ("Champions: …"). |
 
-Shows on: Live page (Live now / Upcoming events / Past events). Home →
-"Next up" shows the live event, else the soonest upcoming one. Every page
-gets a LIVE banner while an event is live.
+Shows on: Home. While live: a "Live now" section near the top. Upcoming:
+the "Events" section, and the soonest one also in "This week" → "Next up".
+Finished: "Past events" under Events. Every other page gets a LIVE banner
+while an event is live.
 
 ```json
 {
@@ -136,47 +137,67 @@ Team names as given; empty team = shows "TBD".
 
 ---
 
-## Workouts: `content/workouts/`
+## Athletes & workouts: `content/workouts/`
 
-File name: `slug-of-name.json`. Link: `SITE/train.html#<file-name>` (opens it).
+The club backs (sponsors) students who put in the work and shows **their**
+training. One file = one athlete and the program they actually do. The
+folder is still called `workouts` (the editor shows it as "Athletes &
+workouts").
+
+- `featuring` filled in → it's an **athlete**: a big card on the Athletes
+  page (photo, name, their words, their program, video).
+- `featuring` empty → a **club workout**: a small card under "Want
+  somewhere to start?" at the bottom of the Athletes page. The club is not
+  trying to hand out splits, so don't add new club workouts unless asked.
+
+File name: `slug-of-name.json`. Link: `SITE/athletes.html#<file-name>` (opens it).
 
 | Field | What it is |
 |---|---|
-| `name` (required) | e.g. `Padel Performance`. |
-| `featured` | Workout of the Week (home page + a tag). Only ONE. |
-| `order` | Position on the Train page (1 = first). |
-| `image` | Main photo (e.g. a member doing it). |
-| `featuring` | Name of the person in the photo ("Featuring Aydin"). |
+| `name` (required) | The program's name, e.g. `Aydin's padel prep`. |
+| `image` | The athlete's photo (them training). Portrait works best. |
+| `featuring` | The athlete's name as they want it shown. **Only with their OK** (see CLAUDE.md → Privacy). |
+| `sport` | One line about them: `Grade 10 · Padel & varsity football`. |
+| `story` | In their words: why they train this way, 2–4 short sentences, first person. Blank line = new paragraph. Use their words when given; if you wrote or tidied it, say so in the report. |
+| `video` | Optional link to a video of them training (YouTube, Instagram, TikTok): a "Watch … train" button. |
+| `featured` | **Athlete of the week**: the big photo at the top of the Home page. Only ONE. Only meaningful on an athlete (with `featuring`). |
+| `order` | Position on the Athletes page (1 = first; the athlete of the week always shows first). |
 | `level` | `Beginner`, `Intermediate`, `Advanced`, `All levels`. |
 | `equipment` | `Gym`, `Dumbbells`, `No equipment`. |
 | `daysPerWeek` | e.g. `3 days / week`. |
 | `duration` | e.g. `45–55 min`. |
-| `focus` | One line, e.g. `Full body: squat, push, pull, hinge`. |
-| `summary` | Two or three sentences. |
+| `focus` | One line, e.g. `Lateral speed, rotational power`. |
+| `summary` | Two or three sentences about the program. |
 | `warmup` | One or two sentences. |
-| `progression` | How to progress, one or two sentences. |
-| `exercises` | List of `{ day, name, sets, reps, rest, cue, image, video }`. `day` groups them (`Day A`, `Day B`); leave `""` for one-day workouts. `sets`/`reps`/`rest` are text (`"3"`, `"8–10"`, `"8 / side"`, `"90s"`, `"—"` when there's no rest). `cue` = a short form tip. `image` = demo photo/GIF; `video` = YouTube/Instagram/TikTok link (shows a "Demo" link). |
+| `progression` | How they progress it, one or two sentences. |
+| `exercises` | List of `{ day, name, sets, reps, rest, cue, image, video }`. `day` groups them (`Day A`, `Day B`); leave `""` for one-day workouts. `sets`/`reps`/`rest` are text (`"3"`, `"8–10"`, `"8 / side"`, `"90s"`, `"—"` when there's no rest). `cue` = a short form tip. `image` = demo photo/GIF; `video` = a link (shows a "Demo" link). |
 
-Every exercise object keeps all eight keys. Copy an existing workout
+Every exercise object keeps all eight keys. Copy an existing file
 (`padel-performance.json` for one day, `apex-foundations-full-body-a-b.json`
 for A/B days) and change it.
 
-Filters on the Train page come from the `level` and `equipment` values.
-The workout log on the Train page suggests exercise names from all
-workouts, so name exercises consistently with the existing ones
-("Romanian Deadlift", not "RDL").
+Usual requests:
+- "Add Aydin as a sponsored athlete, here's his photo and program" → new
+  file with `featuring`, `sport`, `story`, `image`, exercises.
+- "Make Aydin athlete of the week" → his `featured: true`, everyone
+  else's `false`, in the same change. Do this when they say "this week's
+  athlete is…"; the home page only stays fresh if someone updates it weekly.
+- "Add a video of Lina's workout" → `video` on her file (or an exercise's
+  `video` for a single move).
 
 ---
 
 ## Recipes (with macros): `content/recipes/`
 
-File name: `slug-of-name.json`. Link: `SITE/fuel.html#<file-name>`.
+File name: `slug-of-name.json`. Link: `SITE/recipes.html#<file-name>`.
+Shows on: the Recipes page; the recipe of the week also on Home → "This week".
 
 | Field | What it is |
 |---|---|
 | `name` (required) | Recipe name. |
-| `featured` | Recipe of the Week (home + tag). Only ONE. |
-| `order` | Position on the Fuel page. |
+| `featured` | Recipe of the week (Home → "This week" + a tag; shown first on Recipes). Only ONE. |
+| `by` | Optional: first name of the member who made it ("Made by Lina"). Only with their OK. |
+| `order` | Position on the Recipes page. |
 | `image` | Photo. |
 | `description` | Two sentences: what it is and why it's good. |
 | `servings` | Number. |
@@ -195,7 +216,7 @@ protein is at least ~25 g per serving.
 
 ## International recipes: `content/international/`
 
-Short cards linking to a full recipe elsewhere. File name `slug-of-name.json`.
+Short cards linking to a full recipe elsewhere, on their own page: `SITE/international.html`. File name `slug-of-name.json`; link `SITE/international.html#<file-name>`.
 
 | Field | What it is |
 |---|---|
@@ -212,7 +233,10 @@ Short cards linking to a full recipe elsewhere. File name `slug-of-name.json`.
 
 ## Cafeteria guide: `content/cafeteria/`
 
-Empty today (the page shows "Coming soon" until the first item exists).
+Its own page, `SITE/cafeteria.html`, for the nutrition numbers of food at
+school. **Hidden while empty:** the Cafeteria menu link only appears once
+the first item exists (the page itself shows "Coming soon" until then).
+When they send the school's nutrition information, add one file per item.
 File name `slug-of-item.json`. No `order` field; items show in file-name
 order (alphabetical).
 
@@ -234,8 +258,8 @@ order (alphabetical).
 
 Empty today (the gallery sections are hidden until the first photo).
 One file per photo: `YYYY-MM-DD-slug-of-caption.json`. Shows on Home
-("Life at Apex", newest 8) and Create ("Club photos", all), newest first,
-tap to enlarge.
+("Life at Apex", newest 12) and About ("Club photos", all), newest first,
+tap to enlarge. Both sections stay hidden until there's at least one photo.
 
 ```json
 {
@@ -264,12 +288,13 @@ File name `slug-of-name.json`.
 | `email` | Optional and **public**. Only if they asked for it. |
 | `order` | 1 = first. |
 
-The group team photo and its caption are in `settings.json`
-(`teamPhoto`, `teamPhotoCaption`).
+The club photo (everyone together) and its caption are in `settings.json`
+(`teamPhoto`, `teamPhotoCaption`); it's the big photo at the top of About.
+Until it's set, a "Our club photo is coming soon" placeholder shows.
 
 ---
 
-## Guides (Learn page): `content/guides/`
+## Guides (top of the Learn page): `content/guides/`
 
 File name `slug-of-title.json`.
 
@@ -277,9 +302,9 @@ File name `slug-of-title.json`.
 |---|---|
 | `title` (required) | Guide name. |
 | `audience` | Tag, e.g. `Everyone`, `Athletes`. |
-| `cover` | Cover image. |
+| `cover` | An image of the guide itself (export the PDF page as a JPG). Shown on Learn; tap to read it full size. |
 | `description` | One or two sentences. |
-| `link` | Google Drive / PDF / website link ("Open the guide" button). For a Drive file, use the share link that anyone can view. |
+| `link` | Google Drive / PDF / website link ("Open the PDF" button). For a Drive file, use the share link that anyone can view. |
 | `order` | Position. |
 
 **Watch out:** the Learn page heading above the guides is fixed text in
@@ -298,15 +323,14 @@ exactly as they are.
 |---|---|
 | `joinUrl` | Every "Join the club" button and every QR code on the site. |
 | `email` | Club contact email (footer, contact links). |
-| `meetings` | Meeting times text, e.g. `Tuesdays after school · Fitness Center`. Empty = "Meeting times will be posted on the Live page." |
+| `meetings` | Meeting times text, e.g. `Tuesdays after school · Fitness Center`. Empty = the "When we meet" line is hidden. |
 | `instagram`, `tiktok`, `youtube` | Handles without `@`. Empty = hidden. Shown in the footer. |
-| `home.intro`, `home.photo` | Home page intro text; big photo (replaces the mountain graphic). |
-| `pages.<live/train/fuel/learn/create/about>.intro` / `.photo` | Each page's intro text under its title, and an optional photo at the top. |
-| `teamPhoto`, `teamPhotoCaption` | Group photo on About. |
+| `home.intro`, `home.photo` | Home page intro text; a wide club photo shown just above "Join the club". |
+| `pages.<athletes/recipes/international/cafeteria/learn/about>.intro` / `.photo` | Each page's intro text under its title, and an optional photo at the top right. |
+| `teamPhoto`, `teamPhotoCaption` | Club photo (everyone together) at the top of About. |
 | `aboutStory` | "Our story" on About; blank line (`\n\n`) between paragraphs. |
 | `apexCode` | The six rules: list of `{ title, text }`. |
 | `faq` | About page FAQ: list of `{ question, answer }`. |
-| `healthCenter` | `{ hours, emergency, phone }`, shown in the footer and on Learn. |
 
 Page intros: each page's HTML also has a fallback copy of its intro text
 (the element with `data-intro`), shown only if the content fails to load.
@@ -322,13 +346,15 @@ Search for the exact words first: `grep -rn "the words" *.html assets/js/main.js
 
 | Page | File | Fixed sections |
 |---|---|---|
-| Home | `index.html` | Hero, "Four ways to reach your peak", "How we train", "Ready to reach your peak?" |
-| Live | `live.html` | Section headings, "Help us run events" |
-| Train | `train.html` | "Choose your program", "Your workout log", "How progress actually works", "Your first week" |
-| Fuel | `fuel.html` | Section headings, "The simplest nutrition rule there is" (plate), "What the numbers mean" |
-| Learn | `learn.html` | "Two one-page guides" (count!), "Four things that matter more than any supplement", "Feeling unwell?", "Trusted resources", Health Center box |
-| Create | `create.html` | "Pick your role" (media roles), "Your progress could be next", brand kit, "This website is made by students" |
-| About | `about.html` | Headings, "Start today" |
-| Every page | `assets/js/main.js` | Header, nav, footer, LIVE banner, button labels, empty-state messages. **Code change.** |
+| Home | `index.html` | Hero (title, buttons), section headings ("This week at Apex", "Announcements", "Events", "Life at Apex"), "Train with us" (join) |
+| Athletes | `athletes.html` | "Why their training works" (the science cards), "Want somewhere to start?" |
+| Recipes | `recipes.html` | The macro estimates note |
+| International | `international.html` | Heading only |
+| Cafeteria | `cafeteria.html` | Heading only (the page and its menu link appear once `content/cafeteria/` has an item) |
+| Learn | `learn.html` | "Two one-page guides" (count!), "The simplest nutrition rule there is" (plate) and the 3 timing cards, "What the numbers mean", "Four things that matter more than any supplement", "Trusted sources" |
+| About | `about.html` | Headings, "Start today" (join) |
+| Every page | `assets/js/main.js` | Header, nav, footer, LIVE banner, "Athlete of the week" spotlight, button labels, empty-state messages. **Code change.** |
+
+`live.html`, `train.html`, `fuel.html` and `create.html` are only forwarding pages now (old links on posters and in chats still land in the right place). Don't add content to them.
 
 Edit only the words between tags. Same rules as the rest of the site's copy.

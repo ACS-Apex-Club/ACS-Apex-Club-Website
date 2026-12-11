@@ -14,7 +14,7 @@ import YAML from "yaml";
 const ROOT = process.cwd();
 const errors = [];
 const warnings = [];
-const PAGES = new Set(["index.html", "live.html", "train.html", "fuel.html", "learn.html", "create.html", "about.html"]);
+const PAGES = new Set(["index.html", "athletes.html", "recipes.html", "international.html", "cafeteria.html", "learn.html", "about.html"]);
 const MAX_MEDIA = 8 * 1024 * 1024;
 
 const rel = (p) => path.relative(ROOT, p);

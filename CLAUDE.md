@@ -56,21 +56,22 @@ branch and a pull request instead).
 | "post that…", "announce…", "news", "tell everyone…", "pin…" | Announcement | `content/announcements/YYYY-MM-DD-slug.json` |
 | "add an event / tournament / workshop / meeting / social", "the tournament is on…", "registration is open", "change the date/location" | Event | `content/events/slug.json` |
 | "we're live", "update the score", "add a match", "Team X won", "tournament's over", "post the results" | Event (status, matches, results) | the event's file in `content/events/` |
-| "add a workout / program / routine", "make X the workout of the week", "add a demo video to…" | Workout | `content/workouts/slug.json` |
+| "add (student) as an athlete / sponsor (student)", "(student)'s workout", "make X athlete of the week", "add a video of…" | Athlete (a sponsored student + their workout) | `content/workouts/slug.json` (with `featuring`) |
 | "add a recipe / meal / shake / snack", "recipe of the week", "change the macros" | Recipe (with macros) | `content/recipes/slug.json` |
 | "add a dish from (country)", "international recipe" | International recipe | `content/international/slug.json` |
 | "cafeteria item", "what to get at lunch", "macros for the cafeteria's…" | Cafeteria guide | `content/cafeteria/slug.json` |
 | "add these photos", "club photos", "gallery" | Photo gallery | `media/…` + `content/gallery/YYYY-MM-DD-slug.json` |
-| "add (person) to the team", "change my role", "team photo" | Team (About page) | `content/team/slug.json` (team photo: `settings.json`) |
-| "add a guide / PDF / resource" | Guide (Learn page) | `content/guides/slug.json` |
+| "add (person) to the team / members", "change my role" | Team (About page) | `content/team/slug.json` |
+| "the club photo", "photo of all of us" | Club photo (top of About) | `settings.json` (`teamPhoto`, `teamPhotoCaption`) |
+| "add a guide / PDF / resource" | Guide (top of Learn, shown as an image) | `content/guides/slug.json` + the guide exported as a JPG in `media/` |
 | "change the join link / email / meeting times / Instagram / TikTok / YouTube" | Site settings | `content/settings.json` |
 | "change the intro on the (page) page", "put a photo at the top of (page)", "change the home page text" | Site settings → page intros & photos | `content/settings.json` (`home`, `pages.<page>`) |
-| "edit our story", "the Apex Code / rules", "FAQ", "Health Center hours" | Site settings | `content/settings.json` |
-| any other wording on a page (headings, fixed paragraphs, buttons, the media team roles, the brand kit, "How we train", the plate rule) | Fixed page text | the page's `.html` file (see "Fixed page text") |
+| "edit our story", "the Apex Code / rules", "FAQ" | Site settings | `content/settings.json` |
+| any other wording on a page (headings, fixed paragraphs, buttons, "Why their training works", the plate rule) | Fixed page text | the page's `.html` file (see "Fixed page text") |
 | new section, new page, new kind of content, layout, colours, fonts, how something works | Code or design | **not a content change**: see "Publishing rules" |
 
 If a request covers several things ("post an announcement about the new
-workout and make it workout of the week"), do all of them in one go and
+athlete and make them athlete of the week"), do all of them in one go and
 one commit.
 
 If you can't tell which type is meant, pick the most likely one, do it,
@@ -97,15 +98,20 @@ is the source of truth for field names, types and allowed choices.
   `2027-01-15-padel-registration-is-open.json`. `npm run check` warns when a
   name doesn't match; for a NEW file, use the name it suggests.
 - **Never rename or delete an existing file unless asked.** The file name
-  is the entry's id, and the site links to it (`train.html#padel-performance`).
+  is the entry's id, and the site links to it (`athletes.html#padel-performance`).
   Changing a title only changes the `title`/`name` field.
 - **Removing something:** when they say "take down / remove / delete" an
   entry, delete its file (`git rm`). It stays in git history and can be
   brought back. For an event that's over, prefer setting `status` to
   `finished` (it moves to Past events) unless they clearly want it gone.
-- **"Of the week" / featured:** only ONE workout and ONE recipe may have
-  `featured: true`. When you feature a new one, set the old one to `false`
+- **"Of the week" / featured:** only ONE athlete (in `content/workouts/`)
+  and ONE recipe may have `featured: true`; they fill "Athlete of the
+  week" (the big photo at the top of Home) and "Recipe of the week". When you feature a new one, set the old one to `false`
   in the same change. `npm run check` errors if two are featured.
+- **What the site is for:** the club backs students who put in the work
+  and shares the meals members actually eat. It should feel student-led
+  and school-forward, not like a program library or a join funnel. Prefer
+  real members, real photos and their own words over generic advice.
 - **Order:** workouts, recipes, international recipes, guides and team use
   `order` (1 = first). A new entry goes last (highest order + 1) unless they
   say otherwise. If they say "put it first", renumber the others so the
@@ -115,9 +121,13 @@ is the source of truth for field names, types and allowed choices.
   `2027-05-20`; event times are `2027-05-20T15:30`. "Next Thursday" means
   the coming Thursday in Amman; write out the real date in your report so
   they can catch a mistake.
-- **Links** are either one of the site's pages (`live.html`, `train.html`,
-  `fuel.html`, `learn.html`, `create.html`, `about.html`, `index.html`,
-  optionally with `#id`) or a full `https://` link.
+- **Links** are either one of the site's pages (`index.html`,
+  `athletes.html`, `recipes.html`, `international.html`, `cafeteria.html`,
+  `learn.html`, `about.html`, optionally with `#id`) or a full `https://`
+  link. Events and announcements live on the Home page
+  (`index.html#events`, `index.html#news`, `index.html#<event-file>`).
+  `live.html`, `train.html`, `fuel.html` and `create.html` are only
+  forwarding pages for old links; never link to them.
 
 ## Photos
 
@@ -148,8 +158,8 @@ branded mountain placeholder, which is fine.
 ## Fixed page text
 
 Words that aren't in `content/` live in the page's HTML file (`index.html`,
-`live.html`, `train.html`, `fuel.html`, `learn.html`, `create.html`,
-`about.html`, `404.html`). Changing those words is fine as a content change:
+`athletes.html`, `recipes.html`, `international.html`, `cafeteria.html`,
+`learn.html`, `about.html`, `404.html`). Changing those words is fine as a content change:
 edit only the text between tags, never the tags, classes, ids or
 attributes, and keep the same length roughly so the layout holds. The
 header, footer, LIVE banner, nav and every card are built by
@@ -176,8 +186,9 @@ Match the existing copy. Read a few files of the same type before writing.
   club's own rules (the Apex Code in `settings.json`) apply to everything
   you write: form before weight, food first, no supplements pushed, zero
   PEDs, no crash diets or extreme cuts, sleep matters. Never write
-  diagnosis, treatment or personal medical advice; point to the ACS Health
-  Center. The footer already says values are estimates.
+  diagnosis, treatment or personal medical advice; say to ask a doctor.
+  (The club no longer works with the ACS Health Center; don't mention it.)
+  The footer already says values are estimates.
 - **Recipe macros:** if they give the numbers, use them. If not, calculate
   per serving from the ingredient amounts with standard nutrition values
   (USDA-style), round kcal to the nearest whole number and grams to whole
@@ -213,8 +224,9 @@ browser tool this session has.
 - Check at desktop width and at 375 px wide (phone).
 - Confirm the new text/photo is there, nothing is cut off, and the browser
   console has no errors.
-- For an entry that opens from a link (`train.html#slug`, `fuel.html#slug`,
-  `live.html#slug`), open that link and check it opens the right card.
+- For an entry that opens from a link (`athletes.html#slug`,
+  `recipes.html#slug`, `index.html#slug` for events), open that link and
+  check it opens the right card.
 - Content is drawn by JavaScript after the page loads, so a `#section` in
   the URL may not scroll to it. Confirm by reading the page (find the text,
   or run `document.querySelectorAll('#announcements h3')` in the page) and
@@ -274,11 +286,11 @@ When the change is live, reply in this shape:
 >
 > **Look here**
 > - Home page, "Latest announcements": it's the first card. https://acs-apex-club.github.io/ACS-Apex-Club-Website/
-> - Live page, "Announcements". https://acs-apex-club.github.io/ACS-Apex-Club-Website/live.html#news
+> - Home page, "Announcements" further down. https://acs-apex-club.github.io/ACS-Apex-Club-Website/index.html#news
 >
 > **What I decided for you**
 > - Dated it today (Thu 14 Jan 2027).
-> - Linked the button to the Live page, since there's no sign-up form yet.
+> - Linked the button to the Events section, since there's no sign-up form yet.
 
 - First line: what changed, in one sentence, and whether it's live.
 - **Look here:** one line per place to open, with the live link.
@@ -298,7 +310,7 @@ a hard refresh (or waiting a minute) fixes it.
 
     content/                 every editable entry, one JSON file each (see docs/CONTENT-GUIDE.md)
     content/settings.json    site-wide settings: join link, email, socials, page intros/photos,
-                             our story, Apex Code, FAQ, Health Center
+                             club photo, our story, Apex Code, FAQ
     media/                   uploaded photos (served at /media/…)
     .pages.yml               the Pages CMS editor's forms: the schema for content/
     index.html … about.html  the seven pages; fixed text lives here

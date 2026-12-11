@@ -18,8 +18,10 @@ Read only. Change nothing, commit nothing.
      time) and date. Flag any event stuck on `live` whose date has passed.
    - Announcements: count, the pinned ones (these are on the home page),
      and the newest three.
-   - Workout of the week and recipe of the week (`featured: true`).
-   - Counts: workouts, recipes, international recipes, cafeteria items,
+   - Athlete of the week and recipe of the week (`featured: true`); say
+     when the athlete of the week was last changed (`git log -1 --format=%cr -- content/workouts`),
+     since it's meant to change weekly.
+   - Counts: athletes (workouts with `featuring`), club workouts, recipes, international recipes, cafeteria items,
      gallery photos, guides, team members.
 4. **Health:** `npm run check` (report errors and warnings in plain words),
    the last deploy `gh run list --workflow deploy.yml --limit 1`

@@ -57,9 +57,9 @@ Plain English, saying what changed, the way a person would say it:
 - `Add announcement: Padel registration is open`
 - `Padel tournament: add date, time and sign-up form`
 - `Live scores: quarter-finals`
-- `Make Upper/Lower Split the workout of the week`
+- `Make Aydin the athlete of the week`
 - `Add 6 photos from the padel final to the gallery`
-- `Fix typo on the Fuel page`
+- `Fix typo on the Recipes page`
 
 Editor commits look like `Create content/… (via Pages CMS)`; yours should
 be readable without opening the diff.

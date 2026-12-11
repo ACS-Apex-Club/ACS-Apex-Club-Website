@@ -40,7 +40,7 @@ and accuracy matter more than anything else. Each message is one publish.
   (it costs a minute each time); do preview the first update of the day
   and any change that adds a photo or changes more than the matches.
 - Watch the deploy (`gh run watch`), then reply in one line:
-  `Live: QF1 Aydin & Omar 6–4 Lina & Sara (final). SITE/live.html#<event>`
+  `Live: QF1 Aydin & Omar 6–4 Lina & Sara (final). SITE/index.html#<event>`
 - If several updates arrive while a deploy is running, batch them into the
   next commit.
 
