@@ -13,7 +13,8 @@ import path from "node:path";
 const ROOT = process.cwd();
 const OUT = path.join(ROOT, "_site");
 const SKIP = new Set(["_site", "node_modules", "content", "scripts", "media", ".git", ".github",
-  "package.json", "package-lock.json", ".pages.yml", ".gitignore", "README.md"]);
+  "package.json", "package-lock.json", ".pages.yml", ".gitignore", "README.md",
+  "CLAUDE.md", "docs", ".claude"]);
 const COLLECTIONS = ["announcements", "events", "workouts", "recipes", "international",
   "cafeteria", "gallery", "team", "guides"];
 const IMG = /\.(jpe?g|png|webp)$/i;
