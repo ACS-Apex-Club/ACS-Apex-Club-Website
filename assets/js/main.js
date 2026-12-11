@@ -3,6 +3,8 @@
    Loads data/content.json (built from the content/ folder,
    which the Pages CMS editor writes to) and builds the header,
    footer, LIVE banner and every editable section.
+   Pages: Home (with Live), Athletes, Recipes, International,
+   Cafeteria (menu link appears once it has items), Learn, About.
    Editors never need to touch this file.
    ========================================================= */
 (function () {
@@ -94,30 +96,35 @@
 
   var NAV = [
     { href: "index.html", label: "Home", page: "home" },
-    { href: "live.html", label: "Live", page: "live" },
-    { href: "train.html", label: "Train", page: "train" },
-    { href: "fuel.html", label: "Fuel", page: "fuel" },
+    { href: "athletes.html", label: "Athletes", page: "athletes" },
+    { href: "recipes.html", label: "Recipes", page: "recipes" },
+    { href: "international.html", label: "International", page: "international" },
+    { href: "cafeteria.html", label: "Cafeteria", page: "cafeteria", whenData: "cafeteria" },
     { href: "learn.html", label: "Learn", page: "learn" },
-    { href: "create.html", label: "Create", page: "create" },
     { href: "about.html", label: "About", page: "about" }
   ];
   var EVENTS = [], LIVE = [], UPCOMING = [], PAST = [];
 
+  /* Menu items: Cafeteria only shows once it has items (or while you're on it) */
+  function navItems() {
+    return NAV.filter(function (n) { return !n.whenData || arr(C[n.whenData]).length || n.page === PAGE; });
+  }
+
   /* ---------- header & footer ---------- */
   function renderHeader() {
     var el = $("#site-header"); if (!el) return;
-    var links = NAV.map(function (n) {
+    var links = navItems().map(function (n) {
       var cur = n.page === PAGE ? ' aria-current="page"' : "";
-      var dot = n.page === "live" && LIVE.length ? '<span class="live-dot" aria-hidden="true"></span>' : "";
+      var dot = n.page === "home" && LIVE.length ? '<span class="live-dot" aria-hidden="true"></span>' : "";
       return '<a href="' + n.href + '"' + cur + ">" + dot + n.label + "</a>";
     }).join("");
-    var banner = LIVE.length && PAGE !== "live"
-      ? '<div class="live-banner"><a href="live.html#live-now"><span class="live-pill">LIVE</span> ' + esc(LIVE[0].title) + ' <span aria-hidden="true">· Follow along →</span></a></div>' : "";
+    var banner = LIVE.length && PAGE !== "home"
+      ? '<div class="live-banner"><a href="index.html#live-now"><span class="live-pill">LIVE</span> ' + esc(LIVE[0].title) + ' <span aria-hidden="true">· Follow along →</span></a></div>' : "";
     el.innerHTML = banner +
       '<header class="site-header"><div class="container header-inner">' +
       '<a class="brand" href="index.html" aria-label="ACS Apex Club home">' + logo() + "<span>ACS Apex Club</span></a>" +
       '<button class="menu-btn" aria-label="Open menu" aria-expanded="false" aria-controls="site-nav">' + icon("menu") + "</button>" +
-      '<nav class="nav" id="site-nav" aria-label="Main">' + links + '<a class="btn btn--coral" data-join href="#">Join the club</a></nav>' +
+      '<nav class="nav" id="site-nav" aria-label="Main">' + links + "</nav>" +
       "</div></header>";
     var btn = $(".menu-btn", el), nav = $("#site-nav", el);
     btn.addEventListener("click", function () {
@@ -129,26 +136,23 @@
 
   function renderFooter() {
     var el = $("#site-footer"); if (!el) return;
-    var hc = S.healthCenter || {}, socials = [];
+    var socials = [];
     if (S.instagram) socials.push('<li><a href="https://instagram.com/' + esc(S.instagram) + '" target="_blank" rel="noopener">Instagram @' + esc(S.instagram) + "</a></li>");
     if (S.tiktok) socials.push('<li><a href="https://tiktok.com/@' + esc(S.tiktok) + '" target="_blank" rel="noopener">TikTok @' + esc(S.tiktok) + "</a></li>");
     if (S.youtube) socials.push('<li><a href="https://youtube.com/@' + esc(S.youtube) + '" target="_blank" rel="noopener">YouTube @' + esc(S.youtube) + "</a></li>");
     el.innerHTML = '<footer class="site-footer"><div class="container"><div class="footer-grid">' +
       '<div><a class="brand" href="index.html">' + logo(true) + "<span>ACS Apex Club</span></a>" +
-      "<p>Strength &amp; Nutrition · Reach Your Peak Performance.<br>American Community School, Amman, Jordan.</p>" +
-      '<a class="btn btn--coral btn--small" data-join href="#">Join the club</a></div>' +
-      "<div><h4>Explore</h4><ul>" + NAV.map(function (n) { return '<li><a href="' + n.href + '">' + n.label + "</a></li>"; }).join("") + "</ul></div>" +
-      "<div><h4>ACS Health Center</h4><ul>" +
-      (hc.hours ? "<li>" + esc(hc.hours) + "</li>" : "") +
-      (hc.emergency ? '<li>Emergency: <a href="tel:' + esc(String(hc.emergency).replace(/\s/g, "")) + '">' + esc(hc.emergency) + "</a></li>" : "") +
-      (hc.phone ? '<li>School: <a href="tel:' + esc(String(hc.phone).replace(/[^\d+]/g, "")) + '">' + esc(hc.phone) + "</a></li>" : "") +
-      "</ul></div>" +
+      "<p>Strength &amp; Nutrition. Run by students at the American Community School, Amman.</p></div>" +
+      "<div><h4>Explore</h4><ul>" + navItems().map(function (n) { return '<li><a href="' + n.href + '">' + n.label + "</a></li>"; }).join("") + "</ul></div>" +
       "<div><h4>Contact</h4><ul>" +
       (S.email ? '<li><a href="mailto:' + esc(S.email) + '">' + esc(S.email) + "</a></li>" : "") + socials.join("") +
       (S.meetings ? "<li>Meetings: " + esc(S.meetings) + "</li>" : "") +
-      "</ul></div></div>" +
+      "</ul></div>" +
+      "<div><h4>Join us</h4><p>Beginners and varsity athletes are equally welcome.</p>" +
+      '<a class="btn btn--coral btn--small" data-join href="#">Join the club</a></div>' +
+      "</div>" +
       '<div class="footer-bottom"><span>© ' + new Date().getFullYear() + " ACS Apex Club. Made by students, for the ACS community.</span>" +
-      "<span>Nutrition values are estimates. Nothing here is medical advice; talk to the Health Center.</span></div>" +
+      "<span>Nutrition values are estimates. Nothing here is medical advice.</span></div>" +
       "</div></footer>";
   }
 
@@ -164,25 +168,19 @@
         var qr = window.qrcode(0, "M"); qr.addData(url); qr.make();
         var n = qr.getModuleCount(), p = "";
         for (var r = 0; r < n; r++) for (var c = 0; c < n; c++) if (qr.isDark(r, c)) p += "M" + c + " " + r + "h1v1h-1z";
-        el.innerHTML = '<svg viewBox="0 0 ' + n + " " + n + '" shape-rendering="crispEdges" role="img" aria-label="QR code to join the club"><path d="' + p + '" fill="#000"/></svg>';
+        el.innerHTML = '<svg viewBox="-2 -2 ' + (n + 4) + " " + (n + 4) + '" shape-rendering="crispEdges" role="img" aria-label="QR code to join the club"><path d="' + p + '" fill="#000"/></svg>';
       } catch (e) { /* ignore */ }
     });
     var pageCfg = PAGE === "home" ? (S.home || {}) : ((S.pages || {})[PAGE] || {});
     var intro = $("[data-intro]");
     if (intro && pageCfg.intro) intro.textContent = pageCfg.intro;
     var art = $("[data-page-photo]");
-    if (art && pageCfg.photo) {
-      art.outerHTML = '<div class="' + (PAGE === "home" ? "hero-photo" : "page-photo") + '"><img src="' + esc(src(pageCfg.photo)) + '" alt=""></div>';
+    if (art && pageCfg.photo && PAGE !== "home") {
+      art.outerHTML = '<div class="page-photo"><img src="' + esc(src(pageCfg.photo)) + '" alt=""></div>';
     }
-    var hc = S.healthCenter || {};
-    $all("[data-hc]").forEach(function (el) {
-      var k = el.getAttribute("data-hc"), v = hc[k];
-      if (!v) { el.style.display = "none"; return; }
-      el.textContent = v;
-      if (el.tagName === "A") el.href = "tel:" + String(v).replace(/[^\d+]/g, "");
-    });
     $all("[data-meetings]").forEach(function (el) {
-      if (S.meetings) el.textContent = S.meetings; else el.closest("[data-meetings-wrap]") ? (el.closest("[data-meetings-wrap]").style.display = "none") : (el.textContent = "Meeting times will be posted on the Live page.");
+      var wrap = el.closest("[data-meetings-wrap]");
+      if (S.meetings) el.textContent = S.meetings; else if (wrap) wrap.style.display = "none";
     });
     if (arr(S.apexCode).length) $all("[data-apex-code]").forEach(function (el) {
       el.innerHTML = S.apexCode.map(function (r) { return '<div class="code-item"><h3>' + esc(r.title) + "</h3><p>" + esc(r.text) + "</p></div>"; }).join("");
@@ -213,9 +211,11 @@
     var label = { live: "Live now", upcoming: "Upcoming", finished: "Finished" }[st] || st;
     return '<span class="status status--' + esc(st) + '">' + esc(label) + "</span>";
   }
+  function whenText(ev) {
+    return d(ev.start) ? fmtDate(ev.start) + " · " + fmtTime(ev.start) + (d(ev.end) ? "–" + fmtTime(ev.end) : "") : (ev.dateLabel || "Date TBA");
+  }
   function eventMeta(ev) {
-    var when = d(ev.start) ? fmtDate(ev.start) + " · " + fmtTime(ev.start) + (d(ev.end) ? "–" + fmtTime(ev.end) : "") : (ev.dateLabel || "Date TBA");
-    return '<div class="event-meta"><span>' + icon("calendar") + esc(when) + "</span>" +
+    return '<div class="event-meta"><span>' + icon("calendar") + esc(whenText(ev)) + "</span>" +
       (ev.location ? "<span>" + icon("pin") + esc(ev.location) + "</span>" : "") +
       (ev.type ? "<span>" + icon("trophy") + esc(ev.type) + "</span>" : "") + "</div>";
   }
@@ -223,7 +223,7 @@
     var b = [];
     if (ev.registerUrl) b.push('<a class="btn btn--coral" ' + linkAttrs(ev.registerUrl) + ">Register " + icon("arrow") + "</a>");
     else if (ev._status === "upcoming") b.push('<span class="btn btn--soon">Registration opens soon</span>');
-    if (ev._status !== "finished") { var vol = ev.volunteerUrl || S.joinUrl; if (vol) b.push('<a class="btn btn--navy" ' + linkAttrs(vol) + ">Volunteer to help run it</a>"); }
+    if (ev._status !== "finished") { var vol = ev.volunteerUrl || S.joinUrl; if (vol) b.push('<a class="btn btn--navy" ' + linkAttrs(vol) + ">Help run it</a>"); }
     return b.length ? '<div class="btn-row">' + b.join("") + "</div>" : "";
   }
   function matchesTable(ev) {
@@ -254,11 +254,11 @@
       (a.image ? '<a class="ann-img" href="' + esc(src(a.image)) + '" data-lightbox data-caption="' + esc(a.title) + '"><img src="' + esc(src(a.image)) + '" alt="" loading="lazy"></a>' : "") + "</article>";
   }
 
-  /* ---------- workouts ---------- */
-  function workoutCard(w) {
+  /* ---------- athletes & workouts ---------- */
+  function exerciseTables(w) {
     var groups = [], map = {};
     arr(w.exercises).forEach(function (x) { var k = x.day || ""; if (!map[k]) { map[k] = []; groups.push(k); } map[k].push(x); });
-    var days = groups.map(function (g) {
+    return groups.map(function (g) {
       var rows = map[g].map(function (x) {
         var thumb = x.image ? '<a class="ex-thumb" href="' + esc(src(x.image)) + '" data-lightbox data-caption="' + esc(x.name) + '"><img src="' + esc(src(x.image)) + '" alt="' + esc(x.name) + ' demo" loading="lazy"></a>' : "";
         var vid = x.video ? ' <a class="ex-video" ' + linkAttrs(x.video) + ">" + icon("play") + "Demo</a>" : "";
@@ -267,18 +267,43 @@
       return (g ? '<p class="day-label">' + esc(g) + "</p>" : "") +
         '<div style="overflow-x:auto"><table class="ex-table"><thead><tr><th>Exercise</th><th>Sets</th><th>Reps</th><th>Rest</th></tr></thead><tbody>' + rows + "</tbody></table></div>";
     }).join("");
-    var feat = w.featuring ? '<span class="featuring">' + icon("user") + "Featuring " + esc(w.featuring) + "</span>" : "";
-    return '<article class="card workout" data-level="' + esc(w.level) + '" data-equipment="' + esc(w.equipment) + '" id="' + esc(w.id) + '">' +
-      '<div class="workout-media">' + media(w.image, w.featuring ? w.featuring + " doing " + w.name : w.name, "dumbbell") + feat + "</div>" +
-      '<div class="workout-body">' +
-      '<div><span class="tag">' + esc(w.level) + '</span><span class="tag tag--line">' + esc(w.equipment) + "</span>" + (w.featured ? '<span class="tag tag--navy">Workout of the week</span>' : "") + "</div>" +
-      "<h3>" + esc(w.name) + "</h3>" +
-      '<div class="facts">' + (w.daysPerWeek ? "<span>" + icon("calendar") + esc(w.daysPerWeek) + "</span>" : "") + (w.duration ? "<span>" + icon("clock") + esc(w.duration) + "</span>" : "") + (w.focus ? "<span>" + icon("target") + esc(w.focus) + "</span>" : "") + "</div>" +
-      "<p>" + esc(w.summary) + "</p>" +
-      '<details class="expand"><summary>See the full workout</summary>' +
-      (w.warmup ? '<p class="muted" style="margin-top:12px"><strong>Warm-up:</strong> ' + esc(w.warmup) + "</p>" : "") + days +
+  }
+  function workoutFacts(w) {
+    return '<div class="facts">' + (w.daysPerWeek ? "<span>" + icon("calendar") + esc(w.daysPerWeek) + "</span>" : "") + (w.duration ? "<span>" + icon("clock") + esc(w.duration) + "</span>" : "") + (w.focus ? "<span>" + icon("target") + esc(w.focus) + "</span>" : "") + "</div>";
+  }
+  function workoutDetails(w, label) {
+    return '<details class="expand"><summary>' + label + "</summary>" +
+      (w.warmup ? '<p class="muted" style="margin-top:12px"><strong>Warm-up:</strong> ' + esc(w.warmup) + "</p>" : "") + exerciseTables(w) +
       (w.progression ? '<div class="note" style="margin-top:12px"><strong>How to progress:</strong> ' + esc(w.progression) + "</div>" : "") +
-      "</details></div></article>";
+      "</details>";
+  }
+  function firstName(n) { return String(n || "").trim().split(/\s+/)[0]; }
+  function athleteCard(w) {
+    var who = firstName(w.featuring);
+    var photo = w.image
+      ? '<a class="athlete-photo" href="' + esc(src(w.image)) + '" data-lightbox data-caption="' + esc(w.featuring) + '"><img src="' + esc(src(w.image)) + '" alt="' + esc(w.featuring) + ' training" loading="lazy"></a>'
+      : '<div class="athlete-photo">' + media("", "", "user") + "</div>";
+    return '<article class="card athlete" id="' + esc(w.id) + '">' + photo +
+      '<div class="athlete-body">' +
+      (w.featured ? '<span class="tag tag--navy">Athlete of the week</span>' : "") +
+      "<h3>" + esc(w.featuring) + "</h3>" +
+      (w.sport ? '<p class="athlete-sport">' + esc(w.sport) + "</p>" : "") +
+      (w.story ? '<blockquote class="athlete-story">' + paragraphs(w.story) + "</blockquote>" : "") +
+      '<p class="athlete-program"><span class="eyebrow">' + esc(who) + "'s program</span><strong>" + esc(w.name) + "</strong></p>" +
+      workoutFacts(w) + (w.summary ? "<p>" + esc(w.summary) + "</p>" : "") +
+      (w.video ? '<p><a class="btn btn--navy btn--small" ' + linkAttrs(w.video) + ">" + icon("play") + "Watch " + esc(who) + " train</a></p>" : "") +
+      workoutDetails(w, "See " + esc(who) + "'s full workout") +
+      "</div></article>";
+  }
+  function clubWorkoutCard(w) {
+    return '<article class="card club-workout" id="' + esc(w.id) + '">' +
+      '<div><span class="tag">' + esc(w.level) + '</span><span class="tag tag--line">' + esc(w.equipment) + "</span></div>" +
+      "<h3>" + esc(w.name) + "</h3>" + workoutFacts(w) + "<p>" + esc(w.summary) + "</p>" +
+      workoutDetails(w, "See the workout") + "</article>";
+  }
+  function athletes() {
+    return arr(C.workouts).filter(function (w) { return String(w.featuring || "").trim(); })
+      .sort(function (a, b) { return (b.featured ? 1 : 0) - (a.featured ? 1 : 0) || byOrder(a, b); });
   }
 
   /* ---------- recipes ---------- */
@@ -294,6 +319,7 @@
       media(r.image, r.name, "flame", "media--wide") +
       '<div class="card-body"><div>' + arr(r.tags).map(function (t) { return '<span class="tag">' + esc(t) + "</span>"; }).join("") + (r.featured ? '<span class="tag tag--navy">Recipe of the week</span>' : "") + "</div>" +
       "<h3>" + esc(r.name) + "</h3>" +
+      (r.by ? '<p class="made-by">' + icon("user", "icon-inline") + " Made by " + esc(r.by) + "</p>" : "") +
       '<p class="muted" style="margin-bottom:.4em">' + icon("clock", "icon-inline") + " " + esc(r.time) + " · Serves " + esc(r.servings) + " · per serving</p>" +
       "<p>" + esc(r.description) + "</p>" + macroBlock(r) +
       '<details class="expand"><summary>Ingredients &amp; method</summary>' +
@@ -316,9 +342,15 @@
     });
   }
   function uniq(a) { var o = []; a.forEach(function (x) { if (x && o.indexOf(x) < 0) o.push(x); }); return o; }
+  /* Content is drawn after load, so jump to #links ourselves (and open the card) */
   function openFromHash() {
     if (!location.hash) return;
-    try { var t = $(location.hash); if (t && t.querySelector("details")) { t.querySelector("details").open = true; t.scrollIntoView(); } } catch (e) { /* bad hash */ }
+    try {
+      var t = $(decodeURIComponent(location.hash)); if (!t) return;
+      var det = t.matches("details") ? t : t.querySelector("details.expand");
+      if (det && t.id !== "news" && t.id !== "events") det.open = true;
+      setTimeout(function () { t.scrollIntoView(); }, 50);
+    } catch (e) { /* bad hash */ }
   }
 
   /* ---------- gallery ---------- */
@@ -327,168 +359,131 @@
       return '<a class="gallery-item" href="' + esc(src(g.image)) + '" data-lightbox data-caption="' + esc(g.caption) + '"><img src="' + esc(src(g.image)) + '" alt="' + esc(g.caption) + '" loading="lazy"><span>' + esc(g.caption) + "</span></a>";
     }).join("");
   }
+  function byDateDesc(a, b) { return String(b.date || "").localeCompare(String(a.date || "")); }
 
   /* ================= PAGES ================= */
   function initHome() {
-    var el = $("#home-live");
-    if (el) {
-      var ev = LIVE[0] || UPCOMING[0];
-      el.innerHTML = ev
-        ? '<div class="card card--navy event' + (ev.image ? " has-img" : "") + '">' + dateBlock(ev) + "<div>" + statusPill(ev._status) + "<h3>" + esc(ev.title) + "</h3>" +
-          '<p style="color:#C9CEDA">' + esc(ev.summary || "") + "</p>" + (ev._status === "upcoming" && d(ev.start) ? countdownHTML(ev.start) : "") +
-          '<div class="btn-row"><a class="btn btn--coral" href="live.html#' + esc(ev.id) + '">' + (ev._status === "live" ? "Follow live" : "Event details") + " " + icon("arrow") + "</a></div></div>" +
-          (ev.image ? '<div class="event-img">' + media(ev.image, ev.title) + "</div>" : "") + "</div>"
-        : '<div class="empty">No events scheduled right now. Check back soon.</div>';
+    /* Athlete of the week: the first thing you see */
+    var spot = $("#home-athlete");
+    if (spot) {
+      var A = athletes(), a = A.filter(function (w) { return w.featured; })[0] || A[0];
+      spot.innerHTML = a
+        ? '<a class="spotlight" href="athletes.html#' + esc(a.id) + '">' + media(a.image, a.featuring + " training", "user") +
+          '<div class="spotlight-text"><span class="spotlight-label">Athlete of the week</span><h2>' + esc(a.featuring) + "</h2>" +
+          (a.sport ? "<p>" + esc(a.sport) + "</p>" : "") +
+          '<span class="more">How ' + esc(firstName(a.featuring)) + " trains " + icon("arrow") + "</span></div></a>"
+        : '<div class="spotlight spotlight--empty">' + media("", "", "user") +
+          '<div class="spotlight-text"><span class="spotlight-label">Athlete of the week</span><h2>Could be you</h2>' +
+          "<p>Each week we put one member who's putting in the work right here.</p></div></div>";
     }
-    var W = arr(C.workouts).slice().sort(byOrder), R = arr(C.recipes).slice().sort(byOrder);
-    var fw = W.filter(function (w) { return w.featured; })[0] || W[0];
-    var fr = R.filter(function (r) { return r.featured; })[0] || R[0];
-    var f = $("#home-featured");
-    if (f) {
-      var h = "";
-      if (fw) h += '<a class="card card--media pillar-link" href="train.html#' + esc(fw.id) + '">' + media(fw.image, fw.name, "dumbbell", "media--wide") + '<div class="card-body"><span class="eyebrow">Workout of the week' + (fw.featuring ? " · with " + esc(fw.featuring) : "") + "</span><h3>" + esc(fw.name) + "</h3><p>" + esc(fw.focus) + ". " + esc(fw.daysPerWeek) + ", " + esc(fw.duration) + '.</p><span class="more">See the workout ' + icon("arrow") + "</span></div></a>";
-      if (fr) h += '<a class="card card--media pillar-link" href="fuel.html#' + esc(fr.id) + '">' + media(fr.image, fr.name, "flame", "media--wide") + '<div class="card-body"><span class="eyebrow">Recipe of the week</span><h3>' + esc(fr.name) + "</h3><p>" + esc(fr.kcal) + " kcal · " + esc(fr.protein) + "g protein · " + esc(fr.carbs) + "g carbs · " + esc(fr.fat) + "g fat per serving. " + esc(fr.time) + '.</p><span class="more">Get the recipe ' + icon("arrow") + "</span></div></a>";
-      f.innerHTML = h;
+
+    var live = $("#live-now");
+    if (live) { if (LIVE.length) live.querySelector(".stack").innerHTML = LIVE.map(eventCard).join(""); else live.style.display = "none"; }
+
+    /* This week: recipe of the week + what's next */
+    var wk = $("#home-week");
+    if (wk) {
+      var R = arr(C.recipes).slice().sort(byOrder), fr = R.filter(function (r) { return r.featured; })[0] || R[0];
+      var next = UPCOMING[0], h = "";
+      if (fr) h += '<a class="card card--media pillar-link" href="recipes.html#' + esc(fr.id) + '">' + media(fr.image, fr.name, "flame", "media--wide") +
+        '<div class="card-body"><span class="eyebrow">Recipe of the week' + (fr.by ? " · by " + esc(fr.by) : "") + "</span><h3>" + esc(fr.name) + "</h3><p>" +
+        esc(fr.kcal) + " kcal · " + esc(fr.protein) + "g protein · " + esc(fr.carbs) + "g carbs · " + esc(fr.fat) + "g fat per serving.</p>" +
+        '<span class="more">Get the recipe ' + icon("arrow") + "</span></div></a>";
+      h += next
+        ? '<a class="card card--navy next-up pillar-link" href="#' + esc(next.id) + '">' + (next.image ? media(next.image, next.title, "trophy", "media--wide") : "") +
+          '<div class="card-body"><span class="eyebrow">Next up</span><h3>' + esc(next.title) + "</h3>" +
+          '<p class="next-when">' + icon("calendar") + esc(whenText(next)) + "</p>" +
+          (d(next.start) ? countdownHTML(next.start) : "<p>" + esc(next.summary || "") + "</p>") +
+          '<span class="more">Event details ' + icon("arrow") + "</span></div></a>"
+        : '<div class="card card--navy next-up"><div class="card-body"><span class="eyebrow">Next up</span><h3>Nothing on the calendar yet</h3><p>New events show up here first.</p></div></div>';
+      wk.innerHTML = h;
     }
-    var A = arr(C.announcements).slice().sort(function (a, b) { return String(b.date).localeCompare(String(a.date)); });
+
     var n = $("#home-news");
-    if (n) { var list = A.filter(function (a) { return a.pinned; }).slice(0, 3); if (!list.length) list = A.slice(0, 3); n.innerHTML = list.map(announcementHTML).join("") || '<div class="empty">Nothing new right now.</div>'; }
-    var G = arr(C.gallery).slice().sort(function (a, b) { return String(b.date || "").localeCompare(String(a.date || "")); });
-    var g = $("#home-gallery");
-    if (g) { if (G.length) g.querySelector(".gallery").innerHTML = galleryHTML(G, 8); else g.style.display = "none"; }
-  }
-
-  function initLive() {
-    var now = $("#live-now");
-    if (now) { if (LIVE.length) now.innerHTML = '<div class="stack">' + LIVE.map(eventCard).join("") + "</div>"; else now.closest("section").style.display = "none"; }
-    var up = $("#upcoming");
-    if (up) up.innerHTML = UPCOMING.length ? '<div class="stack">' + UPCOMING.map(eventCard).join("") + "</div>" : '<div class="empty">No upcoming events yet. New ones are posted here first.</div>';
-    var past = $("#past");
-    if (past) { if (PAST.length) past.innerHTML = '<div class="stack">' + PAST.map(eventCard).join("") + "</div>"; else past.closest("section").style.display = "none"; }
-    var an = $("#announcements");
-    if (an) an.innerHTML = arr(C.announcements).slice().sort(function (a, b) { return String(b.date).localeCompare(String(a.date)); }).map(announcementHTML).join("") || '<div class="empty">No announcements right now.</div>';
-  }
-
-  function initTrain() {
-    var list = $("#workout-list"), W = arr(C.workouts).slice().sort(byOrder);
-    if (list) {
-      list.innerHTML = W.map(workoutCard).join("") || '<div class="empty">Workouts coming soon.</div>';
-      var state = { level: "All", equipment: "All" };
-      var apply = function () {
-        $all(".workout", list).forEach(function (c) {
-          var lv = c.getAttribute("data-level");
-          var ok = (state.level === "All" || lv === state.level || lv === "All levels") && (state.equipment === "All" || c.getAttribute("data-equipment") === state.equipment);
-          c.style.display = ok ? "" : "none";
-        });
-      };
-      buildFilters($("#filter-level"), uniq(W.map(function (w) { return w.level; })).filter(function (l) { return l !== "All levels"; }), function (v) { state.level = v; apply(); });
-      buildFilters($("#filter-equipment"), uniq(W.map(function (w) { return w.equipment; })), function (v) { state.equipment = v; apply(); });
-      openFromHash();
+    if (n) {
+      var AN = arr(C.announcements).slice().sort(function (a, b) { return (b.pinned ? 1 : 0) - (a.pinned ? 1 : 0) || byDateDesc(a, b); });
+      var first = AN.slice(0, 4), rest = AN.slice(4).sort(byDateDesc);
+      n.innerHTML = (first.map(announcementHTML).join("") || '<div class="empty">Nothing new right now.</div>') +
+        (rest.length ? '<details class="expand more-news"><summary>Older announcements (' + rest.length + ")</summary>" + '<div class="announcements" style="margin-top:14px">' + rest.map(announcementHTML).join("") + "</div></details>" : "");
     }
-    initLogger(W);
+
+    var ev = $("#home-events");
+    if (ev) {
+      ev.innerHTML = UPCOMING.length ? '<div class="stack">' + UPCOMING.map(eventCard).join("") + "</div>" : '<div class="empty">No upcoming events yet. New ones are posted here first.</div>';
+      var past = $("#home-past");
+      if (past) { if (PAST.length) past.querySelector(".stack").innerHTML = PAST.map(eventCard).join(""); else past.style.display = "none"; }
+    }
+
+    var G = arr(C.gallery).slice().sort(byDateDesc), g = $("#gallery");
+    if (g) { if (G.length) g.querySelector(".gallery").innerHTML = galleryHTML(G, 12); else g.style.display = "none"; }
+
+    var hp = $("#home-photo"), hpSrc = (S.home || {}).photo;
+    if (hp) { if (hpSrc) hp.innerHTML = '<img src="' + esc(src(hpSrc)) + '" alt="ACS Apex Club members" loading="lazy">'; else hp.style.display = "none"; }
+    openFromHash();
   }
 
-  /* ---------- workout logger (saved only on this device) ---------- */
-  function initLogger(W) {
-    var form = $("#log-form"); if (!form) return;
-    var KEY = "apexLog.v1";
-    function load() { try { return JSON.parse(localStorage.getItem(KEY)) || []; } catch (e) { return []; } }
-    function save(x) { try { localStorage.setItem(KEY, JSON.stringify(x)); return true; } catch (e) { return false; } }
-    var log = load(), names = [];
-    W.forEach(function (w) { arr(w.exercises).forEach(function (x) { names.push(x.name); }); });
-    $("#exercise-list").innerHTML = uniq(names).sort().map(function (n) { return '<option value="' + esc(n) + '">'; }).join("");
-    var today = new Date(); today.setMinutes(today.getMinutes() - today.getTimezoneOffset());
-    form.elements.date.value = today.toISOString().slice(0, 10);
-    function render() {
-      var ul = $("#log-list"), pbs = $("#pb-list");
-      if (!log.length) { ul.innerHTML = '<li class="muted">No sets logged yet. Your first entry shows up here.</li>'; pbs.innerHTML = ""; return; }
-      ul.innerHTML = log.slice().reverse().slice(0, 60).map(function (e) {
-        return "<li><span><b>" + esc(e.exercise) + "</b> · " + esc(e.sets) + " × " + esc(e.reps) + (e.weight ? " @ " + esc(e.weight) + " kg" : "") +
-          '<br><span class="muted">' + esc(e.date) + '</span></span><button type="button" aria-label="Delete entry" data-del="' + esc(e.id) + '">×</button></li>';
-      }).join("");
-      var best = {};
-      log.forEach(function (e) { var w = parseFloat(e.weight) || 0, r = parseInt(e.reps, 10) || 0, b = best[e.exercise]; if (!b || w > b.w || (w === b.w && r > b.r)) best[e.exercise] = { w: w, r: r }; });
-      pbs.innerHTML = Object.keys(best).slice(0, 8).map(function (k) { var b = best[k]; return '<div class="pb">' + esc(k) + "<b>" + (b.w ? b.w + " kg × " + b.r : b.r + " reps") + "</b></div>"; }).join("");
-    }
-    form.addEventListener("submit", function (e) {
-      e.preventDefault();
-      var f = form.elements; if (!f.exercise.value.trim()) { f.exercise.focus(); return; }
-      log.push({ id: Date.now().toString(36), date: f.date.value, exercise: f.exercise.value.trim(), sets: f.sets.value || "1", reps: f.reps.value || "", weight: f.weight.value || "" });
-      if (!save(log)) $("#log-warning").hidden = false;
-      f.reps.value = ""; f.weight.value = ""; render();
-    });
-    $("#log-list").addEventListener("click", function (e) {
-      var id = e.target.getAttribute("data-del"); if (!id) return;
-      log = log.filter(function (x) { return x.id !== id; }); save(log); render();
-    });
-    $("#log-export").addEventListener("click", function () {
-      var csv = "date,exercise,sets,reps,weight_kg\n" + log.map(function (e) { return [e.date, '"' + e.exercise.replace(/"/g, '""') + '"', e.sets, e.reps, e.weight].join(","); }).join("\n");
-      var a = document.createElement("a"); a.href = URL.createObjectURL(new Blob([csv], { type: "text/csv" }));
-      a.download = "apex-workout-log.csv"; document.body.appendChild(a); a.click(); a.remove();
-    });
-    $("#log-clear").addEventListener("click", function () {
-      if (!log.length) return; var btn = this;
-      if (btn.getAttribute("data-armed")) { log = []; save(log); render(); btn.textContent = "Clear log"; btn.removeAttribute("data-armed"); }
-      else { btn.textContent = "Tap again to delete everything"; btn.setAttribute("data-armed", "1"); setTimeout(function () { btn.textContent = "Clear log"; btn.removeAttribute("data-armed"); }, 4000); }
-    });
-    render();
+  function initAthletes() {
+    var A = athletes(), list = $("#athlete-list");
+    if (list) list.innerHTML = A.length ? A.map(athleteCard).join("")
+      : '<div class="card athlete athlete--empty"><div class="athlete-photo">' + media("", "", "user") + '</div><div class="athlete-body"><span class="eyebrow">Coming soon</span><h3>Our first athletes are being picked</h3><p>The club is choosing members to back this year. Once they say yes, you\'ll see them here: who they are, how they train, and videos of them doing it.</p></div></div>';
+    var club = arr(C.workouts).filter(function (w) { return !String(w.featuring || "").trim(); }).sort(byOrder), cl = $("#club-workouts");
+    if (cl) { if (club.length) cl.querySelector(".grid").innerHTML = club.map(clubWorkoutCard).join(""); else cl.style.display = "none"; }
+    openFromHash();
   }
 
-  function initFuel() {
-    var list = $("#recipe-list"), R = arr(C.recipes).slice().sort(byOrder);
-    if (list) {
-      list.innerHTML = R.map(recipeCard).join("") || '<div class="empty">Recipes coming soon.</div>';
-      var tags = []; R.forEach(function (r) { arr(r.tags).forEach(function (t) { tags.push(t); }); });
-      buildFilters($("#recipe-filters"), uniq(tags), function (v) {
-        $all(".recipe", list).forEach(function (c) { c.style.display = v === "All" || c.getAttribute("data-tags").split("|").indexOf(v) > -1 ? "" : "none"; });
-      });
-    }
-    var intl = $("#intl-list");
-    if (intl) intl.innerHTML = arr(C.international).slice().sort(byOrder).map(function (r) {
-      return '<article class="card intl' + (r.image ? " card--media" : "") + '">' + (r.image ? media(r.image, r.name, "flame", "media--wide") : "") +
+  function initRecipes() {
+    var list = $("#recipe-list"), R = arr(C.recipes).slice().sort(function (a, b) { return (b.featured ? 1 : 0) - (a.featured ? 1 : 0) || byOrder(a, b); });
+    if (!list) return;
+    list.innerHTML = R.map(recipeCard).join("") || '<div class="empty">Recipes coming soon.</div>';
+    var tags = []; R.forEach(function (r) { arr(r.tags).forEach(function (t) { tags.push(t); }); });
+    buildFilters($("#recipe-filters"), uniq(tags), function (v) {
+      $all(".recipe", list).forEach(function (c) { c.style.display = v === "All" || c.getAttribute("data-tags").split("|").indexOf(v) > -1 ? "" : "none"; });
+    });
+    openFromHash();
+  }
+
+  function initInternational() {
+    var I = arr(C.international).slice().sort(byOrder), intl = $("#intl-list");
+    if (intl) intl.innerHTML = I.map(function (r) {
+      return '<article class="card intl' + (r.image ? " card--media" : "") + '" id="' + esc(r.id) + '">' + (r.image ? media(r.image, r.name, "flame", "media--wide") : "") +
         '<div class="card-body">' + (!r.image && r.flag ? '<span class="flag" aria-hidden="true">' + esc(r.flag) + "</span>" : "") +
         "<h3>" + esc(r.name) + '</h3><span class="country">' + (r.image && r.flag ? esc(r.flag) + " " : "") + esc(r.country) + "</span>" +
         "<dl><dt>Why it's good</dt><dd>" + esc(r.pros) + "</dd><dt>Watch out for</dt><dd>" + esc(r.watch) + "</dd></dl>" +
         (r.url ? "<a " + linkAttrs(r.url) + ">Full recipe " + icon("external", "icon-inline") + "</a>" : "") + "</div></article>";
-    }).join("");
-    var caf = $("#cafeteria");
-    if (caf) {
-      var K = arr(C.cafeteria);
-      caf.innerHTML = K.length
-        ? '<div class="grid grid-3">' + K.map(function (k) {
-            return '<article class="card card--media">' + (k.image ? media(k.image, k.item, "apple", "media--wide") : "") + '<div class="card-body"><h3>' + esc(k.item) + "</h3>" + macroBlock(k) + (k.tip ? '<p class="muted" style="margin:10px 0 0"><strong>Tip:</strong> ' + esc(k.tip) + "</p>" : "") + "</div></article>";
-          }).join("") + "</div>"
-        : '<div class="empty"><strong style="color:#202A42">Coming soon.</strong> We\'re putting together macros for the most popular cafeteria items so you can make better picks at lunch. Want to help collect them? <a data-join href="#">Join the club</a>.</div>';
-    }
+    }).join("") || '<div class="empty">Dishes coming soon.</div>';
+    var count = $("[data-intl-count]");
+    if (count && I.length) count.textContent = I.length + " dishes from " + uniq(I.map(function (r) { return r.country; })).length + " countries.";
     openFromHash();
+  }
+
+  function initCafeteria() {
+    var caf = $("#cafeteria"), K = arr(C.cafeteria);
+    if (caf) caf.innerHTML = K.length
+      ? '<div class="grid grid-3">' + K.map(function (k) {
+          return '<article class="card card--media" id="' + esc(k.id) + '">' + (k.image ? media(k.image, k.item, "apple", "media--wide") : "") + '<div class="card-body"><h3>' + esc(k.item) + "</h3>" + macroBlock(k) + (k.tip ? '<p class="muted" style="margin:10px 0 0"><strong>Tip:</strong> ' + esc(k.tip) + "</p>" : "") + "</div></article>";
+        }).join("") + "</div>"
+      : '<div class="empty"><strong style="color:#202A42">Coming soon.</strong> We\'re collecting the numbers for food at school.</div>';
   }
 
   function initLearn() {
     var g = $("#guides-list");
     if (g) g.innerHTML = arr(C.guides).slice().sort(byOrder).map(function (x) {
-      return '<article class="card card--media">' + media(x.cover, x.title, "book", "media--wide") + '<div class="card-body">' +
-        (x.audience ? '<span class="tag">' + esc(x.audience) + "</span>" : "") + "<h3>" + esc(x.title) + "</h3><p>" + esc(x.description) + "</p>" +
-        (x.link ? '<a class="btn btn--navy btn--small" ' + linkAttrs(x.link) + ">Open the guide</a>" : "") + "</div></article>";
+      var img = x.cover
+        ? '<a class="guide-img" href="' + esc(src(x.cover)) + '" data-lightbox data-caption="' + esc(x.title) + '"><img src="' + esc(src(x.cover)) + '" alt="The ' + esc(x.title) + ' guide" loading="lazy"><span class="guide-zoom">Tap to enlarge</span></a>'
+        : media("", x.title, "book", "media--wide");
+      return '<article class="card card--media guide" id="' + esc(x.id) + '">' + img + '<div class="card-body">' +
+        (x.audience ? '<div><span class="tag">' + esc(x.audience) + "</span></div>" : "") + "<h3>" + esc(x.title) + "</h3><p>" + esc(x.description) + "</p>" +
+        (x.link ? '<a class="btn btn--navy btn--small" ' + linkAttrs(x.link) + ">Open the PDF " + icon("external") + "</a>" : "") + "</div></article>";
     }).join("") || '<div class="empty">Guides coming soon.</div>';
-  }
-
-  function initCreate() {
-    var G = arr(C.gallery).slice().sort(function (a, b) { return String(b.date || "").localeCompare(String(a.date || "")); });
-    var g = $("#create-gallery");
-    if (g) { if (G.length) g.querySelector(".gallery").innerHTML = galleryHTML(G); else g.closest("section").style.display = "none"; }
-    $all("[data-copy]").forEach(function (b) {
-      b.addEventListener("click", function () {
-        var v = b.getAttribute("data-copy");
-        if (navigator.clipboard) navigator.clipboard.writeText(v).then(function () { b.textContent = "Copied!"; setTimeout(function () { b.textContent = "Copy " + v; }, 1500); });
-      });
-    });
+    openFromHash();
   }
 
   function initAbout() {
     var story = $("#about-story"); if (story && S.aboutStory) story.innerHTML = paragraphs(S.aboutStory);
     var tp = $("#team-photo");
     if (tp) tp.innerHTML = S.teamPhoto
-      ? '<figure class="team-photo"><img src="' + esc(src(S.teamPhoto)) + '" alt="' + esc(S.teamPhotoCaption || "The Apex Club team") + '">' + (S.teamPhotoCaption ? "<figcaption>" + esc(S.teamPhotoCaption) + "</figcaption>" : "") + "</figure>" : "";
+      ? '<figure class="team-photo"><a href="' + esc(src(S.teamPhoto)) + '" data-lightbox data-caption="' + esc(S.teamPhotoCaption || "") + '"><img src="' + esc(src(S.teamPhoto)) + '" alt="' + esc(S.teamPhotoCaption || "The Apex Club together") + '"></a>' + (S.teamPhotoCaption ? "<figcaption>" + esc(S.teamPhotoCaption) + "</figcaption>" : "") + "</figure>"
+      : '<figure class="team-photo team-photo--empty">' + media("", "", "camera") + "<figcaption>Our club photo is coming soon.</figcaption></figure>";
     var t = $("#team-list");
     if (t) t.innerHTML = arr(C.team).slice().sort(byOrder).map(function (p) {
       var initials = String(p.name || "?").split(/\s+/).map(function (w) { return w[0]; }).slice(0, 2).join("");
@@ -496,8 +491,11 @@
         "<h3>" + esc(p.name) + '</h3><p class="role">' + esc(p.role) + "</p>" + (p.detail ? '<p class="muted" style="margin-bottom:.4em">' + esc(p.detail) + "</p>" : "") +
         (p.email ? '<a href="mailto:' + esc(p.email) + '">' + esc(p.email) + "</a>" : "") + "</article>";
     }).join("") || '<div class="empty">Team coming soon.</div>';
+    var G = arr(C.gallery).slice().sort(byDateDesc), g = $("#about-gallery");
+    if (g) { if (G.length) g.querySelector(".gallery").innerHTML = galleryHTML(G); else g.style.display = "none"; }
     var faq = $("#faq-list");
     if (faq && arr(S.faq).length) faq.innerHTML = S.faq.map(function (q) { return "<details><summary>" + esc(q.question) + "</summary>" + paragraphs(q.answer) + "</details>"; }).join("");
+    openFromHash();
   }
 
   /* ---------- lightbox for photos ---------- */
@@ -533,7 +531,7 @@
     UPCOMING = EVENTS.filter(function (e) { return e._status === "upcoming"; }).sort(function (a, b) { var x = d(a.start), y = d(b.start); if (!x) return 1; if (!y) return -1; return x - y; });
     PAST = EVENTS.filter(function (e) { return e._status === "finished"; }).sort(function (a, b) { return (d(b.start) || 0) - (d(a.start) || 0); });
     renderHeader();
-    try { ({ home: initHome, live: initLive, train: initTrain, fuel: initFuel, learn: initLearn, create: initCreate, about: initAbout }[PAGE] || function () {})(); }
+    try { ({ home: initHome, athletes: initAthletes, recipes: initRecipes, international: initInternational, cafeteria: initCafeteria, learn: initLearn, about: initAbout }[PAGE] || function () {})(); }
     catch (err) { console.error("Apex: section failed to render", err); }
     renderFooter();
     wireCommon();

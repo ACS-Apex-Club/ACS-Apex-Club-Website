@@ -93,20 +93,24 @@ content:
 
   # ------------------------------------------------------------------
   - name: workouts
-    label: Workouts
+    label: Athletes & workouts
+    description: "A sponsored student and the workout they actually do. Fill in Athlete name to show it as an athlete; leave it empty for a club workout."
     type: collection
     path: content/workouts
     format: json
     filename: '{primary}.json'
     view:
-      fields: [name, level, featured, order]
+      fields: [name, featuring, featured, order]
       primary: name
       default: { sort: order, order: asc }
     fields:
-      - { name: name, label: Workout name, type: string, required: true }
-      - { name: image, label: "Main photo (e.g. a member doing the workout)", type: image }
-      - { name: featuring, label: "Featuring (name of the person in the photo, e.g. Aydin)", type: string }
-      - { name: featured, label: "Workout of the Week (only tick ONE)", type: boolean, default: false }
+      - { name: name, label: "Workout name (e.g. Aydin's padel prep)", type: string, required: true }
+      - { name: image, label: "Athlete photo (the student training)", type: image }
+      - { name: featuring, label: "Athlete name (only with their OK; empty = a club workout)", type: string }
+      - { name: sport, label: "About them (e.g. Grade 10 · Padel & varsity football)", type: string }
+      - { name: story, label: "In their words: why they train this way (leave a blank line between paragraphs)", type: text }
+      - { name: video, label: "Video of them training (optional: YouTube, Instagram, TikTok link)", type: string }
+      - { name: featured, label: "Athlete of the week: top of the home page (only tick ONE)", type: boolean, default: false }
       - { name: order, label: "Order on the page (1 = first)", type: number }
       - name: level
         label: Level
@@ -152,7 +156,8 @@ content:
     fields:
       - { name: name, label: Recipe name, type: string, required: true }
       - { name: image, label: Photo, type: image }
-      - { name: featured, label: "Recipe of the Week (only tick ONE)", type: boolean, default: false }
+      - { name: featured, label: "Recipe of the week: top of the home page (only tick ONE)", type: boolean, default: false }
+      - { name: by, label: "Made by (a member's first name, optional)", type: string }
       - { name: order, label: "Order on the page (1 = first)", type: number }
       - { name: description, label: Short description, type: text }
       - { name: servings, label: Servings, type: number }
@@ -195,6 +200,7 @@ content:
   # ------------------------------------------------------------------
   - name: cafeteria
     label: Cafeteria guide
+    description: "The Cafeteria page and its menu link appear by themselves once there's at least one item here."
     type: collection
     path: content/cafeteria
     format: json
@@ -248,7 +254,7 @@ content:
 
   # ------------------------------------------------------------------
   - name: guides
-    label: Guides (Learn page)
+    label: Guides (top of the Learn page)
     type: collection
     path: content/guides
     format: json
@@ -260,7 +266,7 @@ content:
     fields:
       - { name: title, label: Title, type: string, required: true }
       - { name: audience, label: "Who it's for (e.g. Everyone, Athletes)", type: string }
-      - { name: cover, label: Cover image, type: image }
+      - { name: cover, label: "Image of the guide (shown full size; a screenshot or export of the page)", type: image }
       - { name: description, label: Description, type: text }
       - { name: link, label: Link (Google Drive, PDF, website), type: string }
       - { name: order, label: "Order (1 = first)", type: number }
@@ -283,37 +289,37 @@ content:
         type: object
         fields:
           - { name: intro, label: Intro text, type: text }
-          - { name: photo, label: "Big photo (replaces the mountain graphic)", type: image }
+          - { name: photo, label: "Wide club photo (home page, just above Join the club)", type: image }
       - name: pages
         label: Page intros & photos
         type: object
         fields:
-          - name: live
-            label: Live page
+          - name: athletes
+            label: Athletes page
             type: object
             fields: [ { name: intro, label: Intro, type: text }, { name: photo, label: Photo, type: image } ]
-          - name: train
-            label: Train page
+          - name: recipes
+            label: Recipes page
             type: object
             fields: [ { name: intro, label: Intro, type: text }, { name: photo, label: Photo, type: image } ]
-          - name: fuel
-            label: Fuel page
+          - name: international
+            label: International page
+            type: object
+            fields: [ { name: intro, label: Intro, type: text }, { name: photo, label: Photo, type: image } ]
+          - name: cafeteria
+            label: Cafeteria page
             type: object
             fields: [ { name: intro, label: Intro, type: text }, { name: photo, label: Photo, type: image } ]
           - name: learn
             label: Learn page
             type: object
             fields: [ { name: intro, label: Intro, type: text }, { name: photo, label: Photo, type: image } ]
-          - name: create
-            label: Create page
-            type: object
-            fields: [ { name: intro, label: Intro, type: text }, { name: photo, label: Photo, type: image } ]
           - name: about
             label: About page
             type: object
             fields: [ { name: intro, label: Intro, type: text }, { name: photo, label: Photo, type: image } ]
-      - { name: teamPhoto, label: "Team photo (About page)", type: image }
-      - { name: teamPhotoCaption, label: Team photo caption, type: string }
+      - { name: teamPhoto, label: "Club photo: everyone together (top of the About page)", type: image }
+      - { name: teamPhotoCaption, label: Club photo caption, type: string }
       - { name: aboutStory, label: "Our story (About page; leave a blank line between paragraphs)", type: text }
       - name: apexCode
         label: The Apex Code (rules)
@@ -329,10 +335,3 @@ content:
         fields:
           - { name: question, label: Question, type: string }
           - { name: answer, label: Answer, type: text }
-      - name: healthCenter
-        label: ACS Health Center
-        type: object
-        fields:
-          - { name: hours, label: Hours, type: string }
-          - { name: emergency, label: Emergency number, type: string }
-          - { name: phone, label: School phone, type: string }

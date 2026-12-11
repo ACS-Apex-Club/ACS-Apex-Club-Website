@@ -4,10 +4,10 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Learn · ACS Apex Club</title>
-  <meta name="description" content="Student nutrition guides from the ACS Health Center, sick-day advice, and trusted health and nutrition sources.">
+  <meta name="description" content="Two one-page nutrition guides, how to build a plate, what macros mean, and sources you can trust.">
   <meta name="theme-color" content="#202A42">
   <meta property="og:title" content="Learn · ACS Apex Club">
-  <meta property="og:description" content="Train & track, fuel, create, compete. The ACS Amman strength & nutrition club.">
+  <meta property="og:description" content="Student athletes, macro-friendly meals and live events from the ACS Amman strength & nutrition club.">
   <meta property="og:type" content="website">
   <link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml">
   <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -25,20 +25,67 @@
         <div>
           <span class="eyebrow">Learn</span>
           <h1>Learn</h1>
-          <p class="lead" data-intro>Practical nutrition and wellbeing for students and athletes: one-page guides, what to do on sick days, and sources you can trust.</p>
+          <p class="lead" data-intro>The two guides first, then the basics that matter most: how to build a plate, what macros mean, and sources you can trust.</p>
         </div>
         <svg data-page-photo class="mini-mountain" viewBox="0 0 480 350" aria-hidden="true"><polygon points="0,340 150,120 300,340" fill="#5B6273"/><polygon points="100,340 292,0 480,340" fill="#202A42"/><polygon points="292,0 230,110 353,110" fill="#ED7462"/><rect x="0" y="336" width="480" height="12" fill="#ED7462"/></svg>
       </div>
     </section>
 
-    <section class="section" style="padding-top:0" id="guides">
+    <section class="section section--tight" style="padding-top:0" id="guides">
       <div class="container">
         <div class="section-head">
-          <span class="eyebrow">Student guides</span>
+          <span class="eyebrow">Our guides</span>
           <h2>Two one-page guides</h2>
-          <p class="lead">Start with the student guide. The athlete guide builds on it.</p>
+          <p class="lead">Start with the student guide. The athlete guide builds on it. Tap a guide to read it full size.</p>
         </div>
         <div id="guides-list" class="grid grid-2" style="align-items:start"></div>
+      </div>
+    </section>
+
+    <section class="section section--white" id="plate">
+      <div class="container">
+        <div class="card plate">
+          <svg viewBox="0 0 220 220" role="img" aria-label="Plate diagram: half vegetables and fruit, a quarter whole grains, a quarter protein">
+            <circle cx="110" cy="110" r="106" fill="#FFFFFF" stroke="#E7E2D7" stroke-width="4"/>
+            <path d="M110 18 A92 92 0 0 0 110 202 Z" fill="#FBE6E1"/>
+            <path d="M110 18 A92 92 0 0 1 202 110 L110 110 Z" fill="#AEB4C2"/>
+            <path d="M202 110 A92 92 0 0 1 110 202 L110 110 Z" fill="#202A42"/>
+            <path d="M110 18 V202 M110 110 H202" stroke="#F9F7F2" stroke-width="4"/>
+            <text x="62" y="106" text-anchor="middle" font-family="Montserrat, sans-serif" font-weight="800" font-size="13" fill="#202A42">Veg &amp;</text>
+            <text x="62" y="122" text-anchor="middle" font-family="Montserrat, sans-serif" font-weight="800" font-size="13" fill="#202A42">fruit</text>
+            <text x="150" y="80" text-anchor="middle" font-family="Montserrat, sans-serif" font-weight="800" font-size="12" fill="#202A42">Whole</text>
+            <text x="150" y="95" text-anchor="middle" font-family="Montserrat, sans-serif" font-weight="800" font-size="12" fill="#202A42">grains</text>
+            <text x="150" y="145" text-anchor="middle" font-family="Montserrat, sans-serif" font-weight="800" font-size="12" fill="#F9F7F2">Protein</text>
+          </svg>
+          <div>
+            <span class="eyebrow">Build your plate</span>
+            <h2 style="font-size:clamp(1.6rem,3vw,2.2rem)">The simplest nutrition rule there is</h2>
+            <p>Based on the Harvard Healthy Eating Plate, the same model our <a href="#fuel-your-school-day">Fuel Your School Day</a> guide uses: fill <strong>half</strong> your plate with vegetables and fruit, a <strong>quarter</strong> with whole grains, and a <strong>quarter</strong> with protein. Cook with olive oil, drink water.</p>
+            <p class="muted" style="margin:0">Training hard? Make the grains and protein portions bigger, not smaller.</p>
+          </div>
+        </div>
+
+        <div class="grid grid-3 mt-l">
+          <div class="card"><span class="eyebrow">2–3 hours before</span><h3>A real meal</h3><p>Carbs plus protein: rice and chicken, pasta, a sandwich. Keep it familiar on game day.</p></div>
+          <div class="card"><span class="eyebrow">30–60 min before</span><h3>A light carb snack</h3><p>Only if you're hungry: a banana, a few dates, or toast with honey. Easy to digest.</p></div>
+          <div class="card"><span class="eyebrow">After training</span><h3>Protein + carbs</h3><p>Within a couple of hours: a proper meal, yogurt with fruit, or a shake from our <a href="recipes.html">recipes</a>. Rehydrate too.</p></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="macros">
+      <div class="container">
+        <div class="section-head">
+          <span class="eyebrow">Macros 101</span>
+          <h2>What the numbers mean</h2>
+        </div>
+        <div class="grid grid-2">
+          <div class="card"><h3>Protein · 4 kcal per gram</h3><p>Builds and repairs muscle. Spread it across your day: roughly 20–40 g in each meal from chicken, fish, eggs, dairy, beans or lentils.</p></div>
+          <div class="card"><h3>Carbs · 4 kcal per gram</h3><p>Your main fuel for training and for your brain in class. Rice, bread, oats, potatoes and fruit, especially around workouts.</p></div>
+          <div class="card"><h3>Fat · 9 kcal per gram</h3><p>Needed for hormones and absorbing vitamins. Olive oil, nuts, seeds, avocado and fish are the best sources.</p></div>
+          <div class="card"><h3>Calories · the total</h3><p>Total energy in. Teen athletes are still growing and need more than most people think. Under-eating stalls both progress and growth.</p></div>
+        </div>
+        <div class="note mt-l">Want a protein target? The <a href="#fuel-for-training">Fuel For Training</a> guide shows how to work it out. Everything here is general information, not medical advice.</div>
       </div>
     </section>
 
@@ -52,48 +99,18 @@
           <div class="card"><h3>Sleep</h3><p>Teenagers need 8–10 hours a night. Sleep is when your body repairs muscle, locks in what you studied and regulates hunger. Same bedtime, phone out of reach.</p></div>
           <div class="card"><h3>Hydration</h3><p>Carry a water bottle and sip all day. Pale-yellow urine means you're on track. Drink more in the Amman summer and on training days.</p></div>
           <div class="card"><h3>Caffeine &amp; energy drinks</h3><p>Energy drinks aren't made for teens: high caffeine, lots of sugar and wrecked sleep. If you're tired, the fix is usually sleep and breakfast, not a can.</p></div>
-          <div class="card"><h3>Supplements</h3><p>Food first. Supplements aren't tightly regulated and some contain things that aren't on the label. Talk to the Health Center before taking anything.</p></div>
+          <div class="card"><h3>Supplements</h3><p>Food first. Supplements aren't tightly regulated and some contain things that aren't on the label. Ask a doctor before taking anything.</p></div>
         </div>
       </div>
     </section>
 
-    <section class="section" id="sick-day">
-      <div class="container">
-        <div class="section-head">
-          <span class="eyebrow">Sick-day advice</span>
-          <h2>Feeling unwell?</h2>
-          <p class="lead">Rest, hydrate and eat simple foods. Drink water, soup or tea regularly, and go for small, easy-to-digest meals.</p>
-        </div>
-        <div class="grid grid-3">
-          <div class="card"><h3>Low appetite</h3><p>Focus on liquids and small snacks: bread, bananas, crackers, smoothies, yogurt, milk and soup.</p></div>
-          <div class="card"><h3>Sore throat</h3><p>Soft, warm foods: soup, oatmeal, yogurt, potatoes, eggs, smoothies, and tea with honey.</p></div>
-          <div class="card"><h3>Low energy</h3><p>Simple carbs with light protein: toast, bananas, rice, crackers, fruit, pretzels, honey and yogurt.</p></div>
-        </div>
-        <div class="grid grid-2 mt-l">
-          <div class="card card--navy">
-            <h3>Stay home from school if you have…</h3>
-            <ul class="ticks" style="color:#DDE1EA">
-              <li>A fever of 37.8 °C (100 °F) or higher, or a fever in the last 24 hours</li>
-              <li>Frequent or hard coughing, the flu or a bad cold</li>
-              <li>Vomiting or diarrhea</li>
-              <li>Head lice or nits, an unidentified rash, or any other possibly contagious symptoms</li>
-            </ul>
-          </div>
-          <div class="card">
-            <h3>Coming back</h3>
-            <p>A short illness won't hurt your progress if you return to normal habits. Ease back into training gradually: start lighter and shorter for the first few sessions, and skip training entirely while you have a fever.</p>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <section class="section section--white" id="resources">
+    <section class="section" id="resources">
       <div class="container">
         <div class="section-head">
           <span class="eyebrow">Explore more</span>
-          <h2>Trusted resources</h2>
+          <h2>Trusted sources</h2>
         </div>
-        <div class="grid grid-2" style="grid-template-columns:repeat(auto-fit,minmax(240px,1fr))">
+        <div class="grid grid-3">
           <div class="card">
             <h3>Nutrient composition</h3>
             <ul class="ticks">
@@ -120,30 +137,11 @@
         </div>
       </div>
     </section>
-
-    <section class="section section--navy" id="health-center">
-      <div class="container split">
-        <div>
-          <span class="eyebrow">ACS Health Center</span>
-          <h2>Here for you, every school day</h2>
-          <p class="lead">Healthy eating and exercise help students reach their academic potential, grow physically and mentally, and build lifelong health. The Health Center's Wellness Program supports the curriculum with education and access to local health practitioners.</p>
-        </div>
-        <div class="card" style="background:#2C3754;border-color:#3A4766;color:#DDE1EA">
-          <h3>Hours</h3>
-          <p data-hc="hours"></p>
-          <h3>Emergency</h3>
-          <p><a data-hc="emergency" href="#" style="color:#ED7462;font-weight:800;font-size:1.3rem"></a></p>
-          <h3>School phone</h3>
-          <p style="margin:0"><a data-hc="phone" href="#" style="color:#DDE1EA"></a></p>
-        </div>
-      </div>
-    </section>
   </main>
 
   <div id="site-footer"></div>
-  <noscript><p class="container note">Parts of this site (events, workouts, recipes) need JavaScript turned on.</p></noscript>
+  <noscript><p class="container note">Most of this site (athletes, recipes, events) needs JavaScript turned on.</p></noscript>
 
-  <script src="assets/js/vendor/qrcode.js"></script>
   <script src="assets/js/main.js"></script>
 </body>
 </html>

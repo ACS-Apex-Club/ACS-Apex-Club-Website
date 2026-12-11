@@ -5,44 +5,39 @@
   "tiktok": "",
   "youtube": "",
   "meetings": "",
-  "healthCenter": {
-    "hours": "Sunday – Thursday, 7:40 am – 4:00 pm",
-    "emergency": "0795799555",
-    "phone": "+962-6-581-3944"
-  },
   "home": {
-    "intro": "A student-run club for anyone who wants to get stronger, eat smarter and compete. Whether you've never touched a barbell or you're chasing a new PR, there's a place for you here.",
+    "intro": "Run by students at ACS Amman. We back members who put in the work, share the meals we actually eat, and run the end-of-year padel tournament.",
     "photo": ""
   },
   "pages": {
-    "live": {
-      "intro": "Tournaments, challenges and club news, updated as it happens. On event days, scores land here first.",
+    "athletes": {
+      "intro": "Members the club is backing this year, and the training they actually do. Their own programs, in their own words.",
       "photo": ""
     },
-    "train": {
-      "intro": "Programs you can actually follow, a form cue for every exercise, and a log to track your progress. Pick one, run it for 8 weeks, and log every session.",
+    "recipes": {
+      "intro": "Macro-friendly meals our members cook, with the calories, protein, carbs and fat for every serving.",
       "photo": ""
     },
-    "fuel": {
-      "intro": "Macro-friendly recipes, smarter picks for school days, and healthy dishes from around the world. You can't out-train a bad diet, and you can't grow on an empty one.",
+    "international": {
+      "intro": "Healthy dishes from around the world, with what makes each one good and what to watch out for.",
+      "photo": ""
+    },
+    "cafeteria": {
+      "intro": "The numbers for food at ACS, so you can make better picks at lunch.",
       "photo": ""
     },
     "learn": {
-      "intro": "Practical nutrition and wellbeing for students and athletes: one-page guides, what to do on sick days, and sources you can trust.",
-      "photo": ""
-    },
-    "create": {
-      "intro": "Design, video, be featured, and help build this website. The Apex media team makes everything the school sees from us.",
+      "intro": "The two guides first, then the basics that matter most: how to build a plate, what macros mean, and sources you can trust.",
       "photo": ""
     },
     "about": {
-      "intro": "The ACS Apex Club helps students train smart, eat well and compete, with honest, evidence-based information and a community that makes it easier to stay consistent.",
+      "intro": "A student-run strength and nutrition club at ACS Amman, with one teacher who helps us out.",
       "photo": ""
     }
   },
-  "teamPhoto": "",
-  "teamPhotoCaption": "",
-  "aboutStory": "Apex started as the ACS Fitness & Nutrition website: a hub of recipes, student guides and trusted resources, built by Ramzi Muasher with support from the ACS Health Center.\n\nThe Apex Club takes that further. We still share nutrition you can trust, and now we train together, run events like the end-of-year padel tournament, and have a student media team that creates everything you see here.",
+  "teamPhoto": "/media/apex-club-2026.jpg",
+  "teamPhotoCaption": "The ACS Apex Club, 2026–27",
+  "aboutStory": "Apex started as the ACS Fitness & Nutrition website: a hub of recipes, student guides and trusted resources, built by Ramzi Muasher.\n\nNow it's a club, run by students with one teacher who helps us. We back members who put in the work, share the meals we actually cook, and run events like the end-of-year padel tournament.",
   "apexCode": [
     {
       "title": "Form before weight",
@@ -50,7 +45,7 @@
     },
     {
       "title": "Food first",
-      "text": "Real meals do the heavy lifting. Talk to the Health Center before trying any supplement."
+      "text": "Real meals do the heavy lifting. We don't push supplements; ask a doctor before trying one."
     },
     {
       "title": "Zero PEDs. Ever.",
@@ -72,11 +67,15 @@
   "faq": [
     {
       "question": "Do I need gym experience?",
-      "answer": "No. Start with the Apex Foundations program on the Train page and ask any member to check your form. Everyone started as a beginner."
+      "answer": "No. Come to a meeting, ask any member to check your form, and start light. Everyone started as a beginner."
     },
     {
       "question": "Is it only for people who lift?",
-      "answer": "Not at all. Some members are here for the nutrition, some for padel and other sports, and some for the media team."
+      "answer": "Not at all. Some members are here for the nutrition, some for padel and other sports, and some just to train with friends."
+    },
+    {
+      "question": "How do I get featured as an athlete?",
+      "answer": "Keep showing up and putting in the work. Each term the club picks members to back, and we share their training on the Athletes page, only with their OK."
     },
     {
       "question": "How do I join?",
@@ -84,11 +83,7 @@
     },
     {
       "question": "I have a question about my own diet or an injury. Who do I ask?",
-      "answer": "The ACS Health Center. The club shares general information; personal health questions belong with the professionals."
-    },
-    {
-      "question": "Can I help with the website?",
-      "answer": "Yes. Join the web team on the Create page. You'll learn real web skills and help run live updates on event days."
+      "answer": "Ask a doctor. The club shares general information, but personal health questions belong with a professional."
     }
   ]
 }

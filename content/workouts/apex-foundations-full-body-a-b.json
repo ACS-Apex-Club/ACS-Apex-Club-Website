@@ -1,9 +1,12 @@
 {
   "name": "Apex Foundations: Full Body A/B",
-  "featured": true,
+  "featured": false,
   "order": 1,
   "image": "",
   "featuring": "",
+  "sport": "",
+  "story": "",
+  "video": "",
   "level": "Beginner",
   "equipment": "Gym",
   "daysPerWeek": "3 days / week",

@@ -4,10 +4,10 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>ACS Apex Club · Strength & Nutrition</title>
-  <meta name="description" content="The ACS Apex Club: a student-run strength & nutrition club at the American Community School, Amman. Workouts, macro-friendly recipes, live tournament updates and more.">
+  <meta name="description" content="The ACS Apex Club: a student-run strength and nutrition club at the American Community School, Amman. Our athletes, macro-friendly meals, events and news.">
   <meta name="theme-color" content="#202A42">
-  <meta property="og:title" content="ACS Apex Club · Reach Your Peak Performance">
-  <meta property="og:description" content="Train & track, fuel, create, compete. The ACS Amman strength & nutrition club.">
+  <meta property="og:title" content="ACS Apex Club · Strength & Nutrition">
+  <meta property="og:description" content="Student athletes, macro-friendly meals and live events from the ACS Amman strength & nutrition club.">
   <meta property="og:type" content="website">
   <link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml">
   <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -20,154 +20,80 @@
   <div id="site-header"></div>
 
   <main id="main">
-    <!-- HERO: mirrors the club slide -->
-    <section class="hero">
-      <div class="container hero-grid">
-        <div>
+    <section class="home-hero">
+      <div class="container home-hero-grid">
+        <div class="home-intro">
           <span class="eyebrow">American Community School · Amman</span>
           <h1>ACS Apex Club</h1>
           <p class="subtitle">Strength &amp; Nutrition</p>
-          <p class="slogan">Reach Your Peak Performance</p>
-          <p class="lead" data-intro>A student-run club for anyone who wants to get stronger, eat smarter and compete. Whether you've never touched a barbell or you're chasing a new PR, there's a place for you here.</p>
+          <p class="lead" data-intro>Run by students at ACS Amman. We back members who put in the work, share the meals we actually eat, and run the end-of-year padel tournament.</p>
           <div class="btn-row">
-            <a class="btn btn--coral" data-join href="#">Join the club</a>
-            <a class="btn btn--ghost" href="live.html">See what's live</a>
+            <a class="btn btn--navy" href="athletes.html">Meet our athletes</a>
+            <a class="btn btn--ghost" href="#events">What's coming up</a>
           </div>
         </div>
-        <div class="hero-art" data-page-photo aria-hidden="true">
-          <svg viewBox="0 0 480 350"><polygon points="0,340 150,120 300,340" fill="#5B6273"/><polygon points="100,340 292,0 480,340" fill="#202A42"/><polygon points="292,0 230,110 353,110" fill="#ED7462"/><rect x="0" y="336" width="480" height="12" fill="#ED7462"/></svg>
-        </div>
+        <div id="home-athlete" class="home-athlete"></div>
       </div>
     </section>
 
-    <!-- THE FOUR PILLARS (same as the poster) -->
-    <section class="section section--white">
+    <section class="section section--tight" id="live-now">
       <div class="container">
-        <div class="section-head reveal">
-          <span class="eyebrow">What we do</span>
-          <h2>Four ways to reach your peak</h2>
-          <p class="lead">Lift, eat, make and compete. Get involved in one or all four.</p>
-        </div>
-        <div class="pillars">
-          <a class="pillar reveal" href="train.html">
-            <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 14c1.49-1.46 3-3.21 3-5.5A5.5 5.5 0 0 0 16.5 3c-1.76 0-3 .5-4.5 2-1.5-1.5-2.74-2-4.5-2A5.5 5.5 0 0 0 2 8.5c0 2.3 1.5 4.05 3 5.5l7 7Z"/><path d="M3.22 12H9.5l.5-1 2 4.5 2-7 1.5 3.5h5.27"/></svg>
-            <h3>Train &amp; Track</h3>
-            <p>Log workouts, share what works. Follow proven programs with form cues for every exercise.</p>
-            <span class="more">Start training <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M5 12h14M12 5l7 7-7 7"/></svg></span>
-          </a>
-          <a class="pillar reveal" href="fuel.html">
-            <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 20.94c1.5 0 2.75 1.06 4 1.06 3 0 6-8 6-12.22A4.91 4.91 0 0 0 17 5c-2.22 0-4 1.44-5 2-1-.56-2.78-2-5-2a4.9 4.9 0 0 0-5 4.78C2 14 5 22 8 22c1.25 0 2.5-1.06 4-1.06Z"/><path d="M10 2c1 .5 2 2 2 5"/></svg>
-            <h3>Fuel</h3>
-            <p>Macro-friendly recipes, school nutrition facts, and dishes from around the world.</p>
-            <span class="more">Get recipes <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M5 12h14M12 5l7 7-7 7"/></svg></span>
-          </a>
-          <a class="pillar reveal" href="create.html">
-            <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m16 13 5.22 3.48a.5.5 0 0 0 .78-.42V7.87a.5.5 0 0 0-.75-.43L16 10.5"/><rect x="2" y="6" width="14" height="12" rx="2"/></svg>
-            <h3>Create</h3>
-            <p>Design, video, be featured, and help build this website with the club media team.</p>
-            <span class="more">Join the media team <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M5 12h14M12 5l7 7-7 7"/></svg></span>
-          </a>
-          <a class="pillar reveal" href="live.html">
-            <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9H4.5a2.5 2.5 0 0 1 0-5H6"/><path d="M18 9h1.5a2.5 2.5 0 0 0 0-5H18"/><path d="M4 22h16"/><path d="M10 14.66V17c0 .55-.47.98-.97 1.21C7.85 18.75 7 20.24 7 22"/><path d="M14 14.66V17c0 .55.47.98.97 1.21C16.15 18.75 17 20.24 17 22"/><path d="M18 2H6v7a6 6 0 0 0 12 0V2Z"/></svg>
-            <h3>Compete</h3>
-            <p>Help run the end-of-year padel tournament and follow every event live.</p>
-            <span class="more">See events <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M5 12h14M12 5l7 7-7 7"/></svg></span>
-          </a>
-        </div>
+        <div class="section-head"><span class="eyebrow">Happening now</span><h2>Live now</h2></div>
+        <div class="stack"></div>
       </div>
     </section>
 
-    <!-- NEXT EVENT (from Events in the editor) -->
-    <section class="section">
+    <section class="section section--white section--tight" id="this-week">
       <div class="container">
-        <div class="section-head reveal">
-          <span class="eyebrow">Live &amp; upcoming</span>
-          <h2>Next up</h2>
-        </div>
-        <div id="home-live" class="reveal"></div>
+        <div class="section-head"><span class="eyebrow">This week</span><h2>This week at Apex</h2></div>
+        <div id="home-week" class="week-grid"></div>
       </div>
     </section>
 
-    <!-- THIS WEEK (featured workout + recipe) -->
-    <section class="section section--white">
+    <section class="section" id="news">
       <div class="container">
-        <div class="section-head reveal">
-          <span class="eyebrow">This week</span>
-          <h2>Train it. Eat it.</h2>
-          <p class="lead">A new workout and recipe in the spotlight every week.</p>
-        </div>
-        <div id="home-featured" class="grid grid-2 reveal" style="align-items:start"></div>
+        <div class="section-head"><span class="eyebrow">Club news</span><h2>Announcements</h2></div>
+        <div id="home-news" class="announcements"></div>
       </div>
     </section>
 
-    <!-- THE APEX CODE -->
-    <section class="section section--navy">
+    <section class="section section--white" id="events">
       <div class="container">
-        <div class="section-head reveal">
-          <span class="eyebrow">The Apex Code</span>
-          <h2>How we train</h2>
-          <p class="lead">Six rules we train by. They keep this club strong and safe.</p>
-        </div>
-        <div class="code-list reveal" data-apex-code>
-          <div class="code-item"><h3>Form before weight</h3><p>Learn every movement with light weight first. Ego lifting is how people get hurt.</p></div>
-          <div class="code-item"><h3>Food first</h3><p>Real meals do the heavy lifting. Talk to the Health Center before trying any supplement.</p></div>
-          <div class="code-item"><h3>Zero PEDs. Ever.</h3><p>No steroids, SARMs or "research chemicals". They're not worth your health or your future.</p></div>
-          <div class="code-item"><h3>Fuel, don't starve</h3><p>No crash diets or extreme cuts. Growing bodies need enough food to grow and perform.</p></div>
-          <div class="code-item"><h3>Sleep is training</h3><p>Teens need 8–10 hours a night. Muscle is built while you recover, not while you scroll.</p></div>
-          <div class="code-item"><h3>Log it, share it</h3><p>Track your training honestly to see real progress, then pass on what you learned.</p></div>
+        <div class="section-head"><span class="eyebrow">On the calendar</span><h2>Events</h2><p class="lead">Every Apex event is run by members. On event days, live scores land right here.</p></div>
+        <div id="home-events"></div>
+        <div id="home-past" class="mt-l">
+          <h3 class="sub-head">Past events</h3>
+          <div class="stack"></div>
         </div>
       </div>
     </section>
 
-    <!-- NEWS -->
-    <section class="section">
+    <section class="section" id="gallery">
       <div class="container">
-        <div class="section-head reveal">
-          <span class="eyebrow">Club news</span>
-          <h2>Latest announcements</h2>
-        </div>
-        <div id="home-news" class="announcements reveal"></div>
-        <p class="mt-l"><a class="btn btn--ghost btn--small" href="live.html#news">All announcements</a></p>
+        <div class="section-head"><span class="eyebrow">From the club</span><h2>Life at Apex</h2></div>
+        <div class="gallery"></div>
       </div>
     </section>
 
-    <!-- PHOTOS (from the Photo gallery in the editor; hidden when empty) -->
-    <section class="section section--white" id="home-gallery">
-      <div class="container">
-        <div class="section-head reveal">
-          <span class="eyebrow">From the club</span>
-          <h2>Life at Apex</h2>
-        </div>
-        <div class="gallery reveal"></div>
-        <p class="mt-l"><a class="btn btn--ghost btn--small" href="create.html#gallery">More photos</a></p>
-      </div>
-    </section>
+    <div class="container home-photo" id="home-photo"></div>
 
-    <!-- JOIN -->
-    <section class="section section--white">
+    <section class="section section--white" id="join">
       <div class="container join-box">
-        <div class="reveal">
+        <div>
           <span class="eyebrow">Join the club</span>
-          <h2>Ready to reach your peak?</h2>
-          <p class="lead">Scan the code or tap the button. Complete beginners and varsity athletes are equally welcome.</p>
-          <ul class="ticks">
-            <li>Workout plans, form checks and a training log</li>
-            <li>Macro-friendly recipes and real nutrition advice</li>
-            <li>A spot on the media team, if you want one</li>
-            <li>A role in running the end-of-year padel tournament</li>
-          </ul>
+          <h2>Train with us</h2>
+          <p class="lead">Fill in the short form, or scan the code with your phone. Complete beginners and varsity athletes are equally welcome.</p>
+          <p data-meetings-wrap><strong style="color:#202A42">When we meet:</strong> <span data-meetings></span></p>
+          <p class="muted">Questions? <a data-email href="#"></a></p>
           <a class="btn btn--coral" data-join href="#">Join the club</a>
         </div>
-        <div class="qr-wrap reveal">
-          <div class="qr-frame" data-qr></div>
-          <p class="qr-caption">SCAN TO JOIN</p>
-        </div>
+        <div class="qr-wrap"><div class="qr-frame" data-qr></div><p class="qr-caption">SCAN TO JOIN</p></div>
       </div>
     </section>
   </main>
 
   <div id="site-footer"></div>
-  <noscript><p class="container note">Parts of this site (events, workouts, recipes) need JavaScript turned on.</p></noscript>
+  <noscript><p class="container note">Most of this site (athletes, recipes, events) needs JavaScript turned on.</p></noscript>
 
   <script src="assets/js/vendor/qrcode.js"></script>
   <script src="assets/js/main.js"></script>
