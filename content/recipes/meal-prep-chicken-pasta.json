@@ -1,0 +1,39 @@
+{
+  "name": "Meal-Prep Chicken Pasta",
+  "featured": false,
+  "order": 7,
+  "image": "",
+  "description": "Four lunches in one pan. Tomato, spinach and parmesan keep it from tasting like 'diet food'.",
+  "servings": 4,
+  "time": "30 min",
+  "kcal": 567,
+  "protein": 45,
+  "carbs": 72,
+  "fat": 11,
+  "tags": [
+    "High-protein",
+    "Meal-prep"
+  ],
+  "contains": [
+    "Gluten",
+    "Dairy"
+  ],
+  "ingredients": [
+    "320 g dry penne",
+    "500 g chicken breast, cubed",
+    "1 can (400 g) crushed tomatoes",
+    "1 onion (100 g), diced",
+    "2 garlic cloves",
+    "1 tbsp olive oil",
+    "100 g spinach",
+    "40 g grated parmesan",
+    "Oregano, chilli flakes, salt"
+  ],
+  "steps": [
+    "Boil the pasta in salted water; drain.",
+    "Brown the chicken in the oil for 6–7 minutes; set aside.",
+    "Soften the onion and garlic, add tomatoes and herbs, simmer 10 minutes.",
+    "Stir in chicken, spinach and pasta until the spinach wilts. Top with parmesan.",
+    "Split into 4 containers. Fridge up to 3 days."
+  ]
+}

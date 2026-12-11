@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Live · ACS Apex Club</title>
+  <meta name="description" content="Tournaments, challenges and club news from the ACS Apex Club, updated as it happens.">
+  <meta name="theme-color" content="#202A42">
+  <meta property="og:title" content="Live · ACS Apex Club">
+  <meta property="og:description" content="Train & track, fuel, create, compete. The ACS Amman strength & nutrition club.">
+  <meta property="og:type" content="website">
+  <link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="assets/css/style.css">
+</head>
+<body data-page="live">
+  <a class="skip-link" href="#main">Skip to content</a>
+  <div id="site-header"></div>
+
+  <main id="main">
+    <section class="page-hero">
+      <div class="container page-hero-grid">
+        <div>
+          <span class="eyebrow">Compete</span>
+          <h1>Live</h1>
+          <p class="lead" data-intro>Tournaments, challenges and club news, updated as it happens. On event days, scores land here first.</p>
+        </div>
+        <svg data-page-photo class="mini-mountain" viewBox="0 0 480 350" aria-hidden="true"><polygon points="0,340 150,120 300,340" fill="#5B6273"/><polygon points="100,340 292,0 480,340" fill="#202A42"/><polygon points="292,0 230,110 353,110" fill="#ED7462"/><rect x="0" y="336" width="480" height="12" fill="#ED7462"/></svg>
+      </div>
+    </section>
+
+    <section class="section" style="padding-top:0">
+      <div class="container">
+        <div class="section-head"><span class="eyebrow">Happening now</span><h2>Live now</h2></div>
+        <div id="live-now"></div>
+      </div>
+    </section>
+
+    <section class="section" style="padding-top:0">
+      <div class="container">
+        <div class="section-head"><span class="eyebrow">On the calendar</span><h2>Upcoming events</h2></div>
+        <div id="upcoming"></div>
+      </div>
+    </section>
+
+    <section class="section section--white" id="news">
+      <div class="container">
+        <div class="section-head"><span class="eyebrow">Club news</span><h2>Announcements</h2></div>
+        <div id="announcements" class="announcements"></div>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="container">
+        <div class="section-head"><span class="eyebrow">Archive</span><h2>Past events</h2></div>
+        <div id="past"></div>
+      </div>
+    </section>
+
+    <section class="section section--navy">
+      <div class="container">
+        <div class="section-head">
+          <span class="eyebrow">Run the show</span>
+          <h2>Help us run events</h2>
+          <p class="lead">Every Apex event is organised by members. Pick a role, learn something new, and put it on your résumé.</p>
+        </div>
+        <div class="grid grid-3" style="grid-template-columns:repeat(auto-fit,minmax(230px,1fr))">
+          <div class="code-item"><h3>Organiser</h3><p>Plan the schedule, book courts, build the bracket and keep everything on time.</p></div>
+          <div class="code-item"><h3>Scorekeeper</h3><p>Run a court, record results and post scores to this page as they happen.</p></div>
+          <div class="code-item"><h3>Check-in &amp; hosts</h3><p>Welcome players, manage the waiting list and keep the crowd in the loop.</p></div>
+          <div class="code-item"><h3>Media crew</h3><p>Shoot photos and video, run stories, and cut the highlight reel.</p></div>
+        </div>
+        <p class="mt-l"><a class="btn btn--coral" data-join href="#">Volunteer: join the club</a></p>
+      </div>
+    </section>
+  </main>
+
+  <div id="site-footer"></div>
+  <noscript><p class="container note">Parts of this site (events, workouts, recipes) need JavaScript turned on.</p></noscript>
+
+  <script src="assets/js/vendor/qrcode.js"></script>
+  <script src="assets/js/main.js"></script>
+</body>
+</html>

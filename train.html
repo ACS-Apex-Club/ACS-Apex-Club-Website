@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Train · ACS Apex Club</title>
+  <meta name="description" content="Workout programs with form cues for every exercise, plus a free workout log. From the ACS Apex Club.">
+  <meta name="theme-color" content="#202A42">
+  <meta property="og:title" content="Train · ACS Apex Club">
+  <meta property="og:description" content="Train & track, fuel, create, compete. The ACS Amman strength & nutrition club.">
+  <meta property="og:type" content="website">
+  <link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="assets/css/style.css">
+</head>
+<body data-page="train">
+  <a class="skip-link" href="#main">Skip to content</a>
+  <div id="site-header"></div>
+
+  <main id="main">
+    <section class="page-hero">
+      <div class="container page-hero-grid">
+        <div>
+          <span class="eyebrow">Train &amp; Track</span>
+          <h1>Train</h1>
+          <p class="lead" data-intro>Programs you can actually follow, a form cue for every exercise, and a log to track your progress. Pick one, run it for 8 weeks, and log every session.</p>
+        </div>
+        <svg data-page-photo class="mini-mountain" viewBox="0 0 480 350" aria-hidden="true"><polygon points="0,340 150,120 300,340" fill="#5B6273"/><polygon points="100,340 292,0 480,340" fill="#202A42"/><polygon points="292,0 230,110 353,110" fill="#ED7462"/><rect x="0" y="336" width="480" height="12" fill="#ED7462"/></svg>
+      </div>
+    </section>
+
+    <section class="section" style="padding-top:0">
+      <div class="container">
+        <div class="section-head"><span class="eyebrow">Workout library</span><h2>Choose your program</h2></div>
+        <p class="muted" style="margin-bottom:6px">Level</p>
+        <div class="filters" id="filter-level" role="group" aria-label="Filter by level"></div>
+        <p class="muted" style="margin-bottom:6px">Equipment</p>
+        <div class="filters" id="filter-equipment" role="group" aria-label="Filter by equipment"></div>
+        <div id="workout-list" class="stack"></div>
+      </div>
+    </section>
+
+    <section class="section section--white" id="log">
+      <div class="container">
+        <div class="section-head">
+          <span class="eyebrow">Track</span>
+          <h2>Your workout log</h2>
+          <p class="lead">Log every set so you can see yourself getting stronger. If you can't measure it, you can't prove it.</p>
+        </div>
+        <div class="logger">
+          <form id="log-form" class="card" autocomplete="off">
+            <div class="form-grid">
+              <div class="wide-sm"><label for="log-date">Date</label><input id="log-date" name="date" type="date" required></div>
+              <div class="wide-sm"><label for="log-ex">Exercise</label><input id="log-ex" name="exercise" list="exercise-list" placeholder="e.g. Goblet Squat" required><datalist id="exercise-list"></datalist></div>
+              <div><label for="log-sets">Sets</label><input id="log-sets" name="sets" type="number" min="1" max="20" value="3" inputmode="numeric"></div>
+              <div><label for="log-reps">Reps</label><input id="log-reps" name="reps" type="number" min="1" max="100" placeholder="8" inputmode="numeric" required></div>
+              <div class="full"><label for="log-weight">Weight (kg) <span class="muted">(leave empty for bodyweight)</span></label><input id="log-weight" name="weight" type="number" min="0" step="0.5" placeholder="20" inputmode="decimal"></div>
+              <div class="full"><button class="btn btn--navy" type="submit" style="width:100%">Log it</button></div>
+            </div>
+            <p class="muted" style="margin:14px 0 0">Saved privately in this browser on this device only. Nobody else can see it. Export it to keep a copy.</p>
+            <p class="note" id="log-warning" hidden style="margin-top:10px">Your browser isn't letting this page save data (private mode?). Export before you leave.</p>
+          </form>
+          <div class="card">
+            <h3>Best sets</h3>
+            <div id="pb-list" class="pb-list"></div>
+            <h3>Recent</h3>
+            <ul id="log-list" class="log-list"></ul>
+            <div class="btn-row" style="margin-top:14px">
+              <button class="btn btn--ghost btn--small" type="button" id="log-export">Export CSV</button>
+              <button class="btn btn--ghost btn--small" type="button" id="log-clear">Clear log</button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="container">
+        <div class="section-head">
+          <span class="eyebrow">The science, simply</span>
+          <h2>How progress actually works</h2>
+        </div>
+        <div class="grid grid-2">
+          <div class="card"><h3>Progressive overload</h3><p>Muscles adapt to what you ask of them, so you have to ask for a bit more over time: one more rep, a little more weight, or a cleaner rep. The log above exists for exactly this.</p></div>
+          <div class="card"><h3>Consistency beats intensity</h3><p>Three solid sessions a week for a year beats six brutal ones for a month. Pick a program you'll actually stick to, and give it at least 8 weeks before judging it.</p></div>
+          <div class="card"><h3>Recovery is where you grow</h3><p>Training breaks muscle down; sleep and food build it back stronger. Aim for 8–10 hours of sleep, eat enough, and take at least one full rest day a week.</p></div>
+          <div class="card"><h3>Technique first, always</h3><p>Leave 1–2 reps in the tank on most sets. If your form breaks down, the set is over. Film yourself or ask someone to check. That's what the club is for.</p></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section section--navy">
+      <div class="container split">
+        <div>
+          <span class="eyebrow">New to the gym?</span>
+          <h2>Your first week</h2>
+          <p class="lead">Everyone starts somewhere. Here's how to make it easy.</p>
+        </div>
+        <ul class="ticks" style="color:#DDE1EA">
+          <li>Start with <a href="#foundations" style="color:#ED7462">Apex Foundations</a> at weights that feel almost too easy.</li>
+          <li>Warm up every time: 5 minutes of cardio plus light sets of your first lift.</li>
+          <li>Ask a coach or a club member to watch your squat, hinge and press.</li>
+          <li>Re-rack your weights, wipe down equipment, and never lift heavy without a spotter.</li>
+          <li>Sharp pain means stop. Soreness is normal; pain is not. See the Health Center.</li>
+        </ul>
+      </div>
+    </section>
+  </main>
+
+  <div id="site-footer"></div>
+  <noscript><p class="container note">Parts of this site (events, workouts, recipes) need JavaScript turned on.</p></noscript>
+
+  <script src="assets/js/vendor/qrcode.js"></script>
+  <script src="assets/js/main.js"></script>
+</body>
+</html>

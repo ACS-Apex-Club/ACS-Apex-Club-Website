@@ -1,0 +1,87 @@
+{
+  "name": "Padel Performance",
+  "featured": false,
+  "order": 4,
+  "image": "",
+  "featuring": "",
+  "level": "All levels",
+  "equipment": "Dumbbells",
+  "daysPerWeek": "2 days / week",
+  "duration": "35–45 min",
+  "focus": "Tournament prep: lateral speed, rotational power, shoulder health",
+  "summary": "Built for the end-of-year tournament. Padel is all quick side-to-side movement, twisting shots and overheads, so we train exactly that.",
+  "warmup": "Jog, skips, side shuffles and carioca, 2 lengths each; 10 band pull-aparts.",
+  "progression": "Add load to the strength moves; make the speed work faster and sharper rather than longer.",
+  "exercises": [
+    {
+      "day": "",
+      "name": "Lateral Lunge",
+      "sets": "3",
+      "reps": "8 / side",
+      "rest": "60s",
+      "cue": "Sit back into one hip, other leg straight, chest up.",
+      "image": "",
+      "video": ""
+    },
+    {
+      "day": "",
+      "name": "Single-Leg Romanian Deadlift",
+      "sets": "3",
+      "reps": "8 / side",
+      "rest": "60s",
+      "cue": "Hips square to the floor; reach the weight toward your toes.",
+      "image": "",
+      "video": ""
+    },
+    {
+      "day": "",
+      "name": "Med-Ball Rotational Throw",
+      "sets": "3",
+      "reps": "6 / side",
+      "rest": "60s",
+      "cue": "Power starts in your back hip. Throw into a wall.",
+      "image": "",
+      "video": ""
+    },
+    {
+      "day": "",
+      "name": "Band External Rotation",
+      "sets": "3",
+      "reps": "12–15",
+      "rest": "45s",
+      "cue": "Elbow pinned to your side. Shoulder insurance for overheads.",
+      "image": "",
+      "video": ""
+    },
+    {
+      "day": "",
+      "name": "Pallof Press",
+      "sets": "3",
+      "reps": "10 / side",
+      "rest": "45s",
+      "cue": "Press the band straight out and don't let it twist you.",
+      "image": "",
+      "video": ""
+    },
+    {
+      "day": "",
+      "name": "Lateral Shuffle Shuttle",
+      "sets": "6",
+      "reps": "15s",
+      "rest": "45s",
+      "cue": "Low stance, quick feet, never cross your feet.",
+      "image": "",
+      "video": ""
+    },
+    {
+      "day": "",
+      "name": "Pogo Hops",
+      "sets": "3",
+      "reps": "20",
+      "rest": "45s",
+      "cue": "Stiff ankles, quick springy contacts with the floor.",
+      "image": "",
+      "video": ""
+    }
+  ]
+}

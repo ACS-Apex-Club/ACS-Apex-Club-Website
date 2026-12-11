@@ -1,0 +1,117 @@
+{
+  "name": "Apex Foundations: Full Body A/B",
+  "featured": true,
+  "order": 1,
+  "image": "",
+  "featuring": "",
+  "level": "Beginner",
+  "equipment": "Gym",
+  "daysPerWeek": "3 days / week",
+  "duration": "45–55 min",
+  "focus": "Learn the big lifts, build total-body strength",
+  "summary": "The best place to start. Alternate Day A and Day B with a rest day between sessions (e.g. A–B–A one week, B–A–B the next).",
+  "warmup": "5 min easy cardio, then 2 light sets of the first exercise.",
+  "progression": "Double progression: when you hit the TOP of the rep range on every set with good form, add the smallest weight jump next session and work back up.",
+  "exercises": [
+    {
+      "day": "Day A",
+      "name": "Goblet Squat",
+      "sets": "3",
+      "reps": "8–10",
+      "rest": "90s",
+      "cue": "Elbows inside knees, chest tall, sit down between your heels.",
+      "image": "",
+      "video": ""
+    },
+    {
+      "day": "Day A",
+      "name": "Dumbbell Bench Press",
+      "sets": "3",
+      "reps": "8–10",
+      "rest": "90s",
+      "cue": "Shoulder blades pinned back; lower to mid-chest under control.",
+      "image": "",
+      "video": ""
+    },
+    {
+      "day": "Day A",
+      "name": "Lat Pulldown",
+      "sets": "3",
+      "reps": "10–12",
+      "rest": "90s",
+      "cue": "Drive elbows down to your back pockets. No swinging.",
+      "image": "",
+      "video": ""
+    },
+    {
+      "day": "Day A",
+      "name": "Dumbbell Romanian Deadlift",
+      "sets": "3",
+      "reps": "8–10",
+      "rest": "90s",
+      "cue": "Push hips back, soft knees, flat back. Feel the hamstrings stretch.",
+      "image": "",
+      "video": ""
+    },
+    {
+      "day": "Day A",
+      "name": "Plank",
+      "sets": "3",
+      "reps": "30–45s",
+      "rest": "60s",
+      "cue": "Squeeze glutes, ribs down, straight line head to heels.",
+      "image": "",
+      "video": ""
+    },
+    {
+      "day": "Day B",
+      "name": "Leg Press",
+      "sets": "3",
+      "reps": "10–12",
+      "rest": "90s",
+      "cue": "Feet shoulder-width; don't let your lower back peel off the pad.",
+      "image": "",
+      "video": ""
+    },
+    {
+      "day": "Day B",
+      "name": "Seated Cable Row",
+      "sets": "3",
+      "reps": "10–12",
+      "rest": "90s",
+      "cue": "Chest up, pull to your belly button, pause and squeeze.",
+      "image": "",
+      "video": ""
+    },
+    {
+      "day": "Day B",
+      "name": "Dumbbell Shoulder Press",
+      "sets": "3",
+      "reps": "8–10",
+      "rest": "90s",
+      "cue": "Brace your core; press up and slightly back, don't arch.",
+      "image": "",
+      "video": ""
+    },
+    {
+      "day": "Day B",
+      "name": "Walking Lunge",
+      "sets": "3",
+      "reps": "8 / leg",
+      "rest": "90s",
+      "cue": "Long step, back knee kisses the floor, push through the front heel.",
+      "image": "",
+      "video": ""
+    },
+    {
+      "day": "Day B",
+      "name": "Dead Bug",
+      "sets": "3",
+      "reps": "8 / side",
+      "rest": "60s",
+      "cue": "Lower back stays glued to the floor the whole time.",
+      "image": "",
+      "video": ""
+    }
+  ]
+}

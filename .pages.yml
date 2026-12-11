@@ -1,0 +1,338 @@
+# =====================================================================
+#  ACS APEX CLUB — EDITOR SETUP (Pages CMS: https://app.pagescms.org)
+#  This file tells the editor which forms to show. Editors don't need
+#  to touch it. Every "Save" in the editor becomes a commit, and the
+#  website rebuilds itself in about a minute.
+# =====================================================================
+
+media:
+  input: media
+  output: /media
+  extensions: [jpg, jpeg, png, webp, gif]
+  rename: safe
+  maxsize: 8MB
+
+content:
+
+  # ------------------------------------------------------------------
+  - name: announcements
+    label: Announcements
+    type: collection
+    path: content/announcements
+    format: json
+    filename: '{year}-{month}-{day}-{primary}.json'
+    view:
+      fields: [title, date, pinned]
+      primary: title
+      sort: [date, title]
+      default: { sort: date, order: desc }
+    fields:
+      - { name: title, label: Title, type: string, required: true }
+      - { name: date, label: Date, type: date, required: true, options: { format: "yyyy-MM-dd" } }
+      - { name: text, label: Text, type: text }
+      - { name: image, label: Photo (optional), type: image }
+      - { name: link, label: "Link (optional: a page like live.html, or a full https:// link)", type: string }
+      - { name: pinned, label: "Pinned (shows on the home page)", type: boolean, default: false }
+
+  # ------------------------------------------------------------------
+  - name: events
+    label: Events & tournaments
+    type: collection
+    path: content/events
+    format: json
+    filename: '{primary}.json'
+    view:
+      fields: [title, status, start]
+      primary: title
+      default: { sort: start, order: asc }
+    fields:
+      - { name: title, label: Event name, type: string, required: true }
+      - name: status
+        label: Status
+        type: select
+        default: auto
+        description: "auto = goes LIVE by itself between the start and end times. live = shows a LIVE banner on every page."
+        options:
+          values:
+            - { value: auto, label: "Auto (uses the start/end times)" }
+            - { value: upcoming, label: Upcoming }
+            - { value: live, label: "LIVE now" }
+            - { value: finished, label: Finished }
+      - name: type
+        label: Type
+        type: select
+        default: Tournament
+        options: { values: [Tournament, Challenge, Workshop, Meeting, Social, Other] }
+      - { name: start, label: "Start (Amman time) — leave empty if not decided", type: date, options: { time: true, format: "yyyy-MM-dd'T'HH:mm" } }
+      - { name: end, label: "End (Amman time)", type: date, options: { time: true, format: "yyyy-MM-dd'T'HH:mm" } }
+      - { name: dateLabel, label: "Date text when there's no date yet (e.g. 'End of the school year · date TBA')", type: string }
+      - { name: location, label: Location, type: string }
+      - { name: image, label: Poster or photo, type: image }
+      - { name: summary, label: Short description, type: text }
+      - { name: details, label: Bullet points, type: string, list: true }
+      - { name: registerUrl, label: "Registration form link (empty = 'Registration opens soon')", type: string }
+      - { name: volunteerUrl, label: "Volunteer form link (empty = uses the Join link)", type: string }
+      - { name: liveEmbedUrl, label: "Live bracket link (optional: a published Google Sheet)", type: string }
+      - name: matches
+        label: Matches & live scores
+        type: object
+        list: true
+        fields:
+          - { name: round, label: Round, type: string }
+          - { name: time, label: Time, type: string }
+          - { name: court, label: Court, type: string }
+          - { name: teamA, label: Team A, type: string }
+          - { name: teamB, label: Team B, type: string }
+          - { name: score, label: Score, type: string }
+          - name: status
+            label: Match status
+            type: select
+            default: upcoming
+            options: { values: [upcoming, live, final] }
+      - { name: results, label: "Results / recap (after the event)", type: text }
+
+  # ------------------------------------------------------------------
+  - name: workouts
+    label: Workouts
+    type: collection
+    path: content/workouts
+    format: json
+    filename: '{primary}.json'
+    view:
+      fields: [name, level, featured, order]
+      primary: name
+      default: { sort: order, order: asc }
+    fields:
+      - { name: name, label: Workout name, type: string, required: true }
+      - { name: image, label: "Main photo (e.g. a member doing the workout)", type: image }
+      - { name: featuring, label: "Featuring (name of the person in the photo, e.g. Aydin)", type: string }
+      - { name: featured, label: "Workout of the Week (only tick ONE)", type: boolean, default: false }
+      - { name: order, label: "Order on the page (1 = first)", type: number }
+      - name: level
+        label: Level
+        type: select
+        default: Beginner
+        options: { values: [Beginner, Intermediate, Advanced, All levels] }
+      - name: equipment
+        label: Equipment
+        type: select
+        default: Gym
+        options: { values: [Gym, Dumbbells, No equipment] }
+      - { name: daysPerWeek, label: "How often (e.g. 3 days / week)", type: string }
+      - { name: duration, label: "How long (e.g. 45–55 min)", type: string }
+      - { name: focus, label: Focus (one line), type: string }
+      - { name: summary, label: Summary, type: text }
+      - { name: warmup, label: Warm-up, type: text }
+      - { name: progression, label: How to progress, type: text }
+      - name: exercises
+        label: Exercises
+        type: object
+        list: true
+        fields:
+          - { name: day, label: "Day (optional, e.g. Day A — leave empty for one-day workouts)", type: string }
+          - { name: name, label: Exercise, type: string }
+          - { name: sets, label: Sets, type: string }
+          - { name: reps, label: Reps, type: string }
+          - { name: rest, label: Rest, type: string }
+          - { name: cue, label: Form tip, type: string }
+          - { name: image, label: "Demo photo or GIF (optional)", type: image }
+          - { name: video, label: "Demo video link (optional: YouTube, Instagram, TikTok)", type: string }
+
+  # ------------------------------------------------------------------
+  - name: recipes
+    label: Recipes (with macros)
+    type: collection
+    path: content/recipes
+    format: json
+    filename: '{primary}.json'
+    view:
+      fields: [name, kcal, protein, featured, order]
+      primary: name
+      default: { sort: order, order: asc }
+    fields:
+      - { name: name, label: Recipe name, type: string, required: true }
+      - { name: image, label: Photo, type: image }
+      - { name: featured, label: "Recipe of the Week (only tick ONE)", type: boolean, default: false }
+      - { name: order, label: "Order on the page (1 = first)", type: number }
+      - { name: description, label: Short description, type: text }
+      - { name: servings, label: Servings, type: number }
+      - { name: time, label: "Time (e.g. 30 min)", type: string }
+      - { name: kcal, label: Calories per serving, type: number }
+      - { name: protein, label: Protein per serving (g), type: number }
+      - { name: carbs, label: Carbs per serving (g), type: number }
+      - { name: fat, label: Fat per serving (g), type: number }
+      - name: tags
+        label: Tags (filter buttons)
+        type: select
+        options:
+          multiple: true
+          values: [High-protein, Vegetarian, Breakfast, Meal-prep, Quick, Budget, No-cook, Post-training, Pre-training, Snack, Dessert]
+      - { name: contains, label: "Allergens (e.g. Dairy, Gluten, Egg, Peanuts, Fish)", type: string, list: true }
+      - { name: ingredients, label: Ingredients, type: string, list: true }
+      - { name: steps, label: Method (one step per line), type: string, list: true }
+
+  # ------------------------------------------------------------------
+  - name: international
+    label: International recipes
+    type: collection
+    path: content/international
+    format: json
+    filename: '{primary}.json'
+    view:
+      fields: [name, country, order]
+      primary: name
+      default: { sort: order, order: asc }
+    fields:
+      - { name: name, label: Dish, type: string, required: true }
+      - { name: country, label: Country, type: string }
+      - { name: flag, label: "Flag emoji (e.g. 🇯🇴)", type: string }
+      - { name: image, label: Photo (optional), type: image }
+      - { name: order, label: "Order on the page (1 = first)", type: number }
+      - { name: url, label: Link to the full recipe, type: string }
+      - { name: pros, label: Why it's good, type: string }
+      - { name: watch, label: Watch out for, type: string }
+
+  # ------------------------------------------------------------------
+  - name: cafeteria
+    label: Cafeteria guide
+    type: collection
+    path: content/cafeteria
+    format: json
+    filename: '{primary}.json'
+    view:
+      fields: [item, kcal, protein]
+      primary: item
+    fields:
+      - { name: item, label: Menu item, type: string, required: true }
+      - { name: image, label: Photo (optional), type: image }
+      - { name: kcal, label: Calories, type: number }
+      - { name: protein, label: Protein (g), type: number }
+      - { name: carbs, label: Carbs (g), type: number }
+      - { name: fat, label: Fat (g), type: number }
+      - { name: tip, label: Tip, type: string }
+
+  # ------------------------------------------------------------------
+  - name: gallery
+    label: Photo gallery
+    type: collection
+    path: content/gallery
+    format: json
+    filename: '{year}-{month}-{day}-{primary}.json'
+    view:
+      fields: [caption, date]
+      primary: caption
+      default: { sort: date, order: desc }
+    fields:
+      - { name: image, label: Photo, type: image, required: true }
+      - { name: caption, label: Caption, type: string, required: true }
+      - { name: date, label: Date, type: date, options: { format: "yyyy-MM-dd" } }
+
+  # ------------------------------------------------------------------
+  - name: team
+    label: Team (About page)
+    type: collection
+    path: content/team
+    format: json
+    filename: '{primary}.json'
+    view:
+      fields: [name, role, order]
+      primary: name
+      default: { sort: order, order: asc }
+    fields:
+      - { name: name, label: Name, type: string, required: true }
+      - { name: role, label: "Role (e.g. President)", type: string }
+      - { name: detail, label: "Detail (e.g. Grade 11)", type: string }
+      - { name: photo, label: Photo, type: image }
+      - { name: email, label: "Email (optional, shown publicly)", type: string }
+      - { name: order, label: "Order (1 = first)", type: number }
+
+  # ------------------------------------------------------------------
+  - name: guides
+    label: Guides (Learn page)
+    type: collection
+    path: content/guides
+    format: json
+    filename: '{primary}.json'
+    view:
+      fields: [title, audience, order]
+      primary: title
+      default: { sort: order, order: asc }
+    fields:
+      - { name: title, label: Title, type: string, required: true }
+      - { name: audience, label: "Who it's for (e.g. Everyone, Athletes)", type: string }
+      - { name: cover, label: Cover image, type: image }
+      - { name: description, label: Description, type: text }
+      - { name: link, label: Link (Google Drive, PDF, website), type: string }
+      - { name: order, label: "Order (1 = first)", type: number }
+
+  # ------------------------------------------------------------------
+  - name: settings
+    label: Site settings
+    type: file
+    path: content/settings.json
+    format: json
+    fields:
+      - { name: joinUrl, label: "Join link (every Join button and the website's QR codes use this)", type: string }
+      - { name: email, label: Club contact email, type: string }
+      - { name: meetings, label: "Meeting times (e.g. Tuesdays after school · Fitness Center)", type: string }
+      - { name: instagram, label: "Instagram handle (no @)", type: string }
+      - { name: tiktok, label: "TikTok handle (no @)", type: string }
+      - { name: youtube, label: "YouTube handle (no @)", type: string }
+      - name: home
+        label: Home page
+        type: object
+        fields:
+          - { name: intro, label: Intro text, type: text }
+          - { name: photo, label: "Big photo (replaces the mountain graphic)", type: image }
+      - name: pages
+        label: Page intros & photos
+        type: object
+        fields:
+          - name: live
+            label: Live page
+            type: object
+            fields: [ { name: intro, label: Intro, type: text }, { name: photo, label: Photo, type: image } ]
+          - name: train
+            label: Train page
+            type: object
+            fields: [ { name: intro, label: Intro, type: text }, { name: photo, label: Photo, type: image } ]
+          - name: fuel
+            label: Fuel page
+            type: object
+            fields: [ { name: intro, label: Intro, type: text }, { name: photo, label: Photo, type: image } ]
+          - name: learn
+            label: Learn page
+            type: object
+            fields: [ { name: intro, label: Intro, type: text }, { name: photo, label: Photo, type: image } ]
+          - name: create
+            label: Create page
+            type: object
+            fields: [ { name: intro, label: Intro, type: text }, { name: photo, label: Photo, type: image } ]
+          - name: about
+            label: About page
+            type: object
+            fields: [ { name: intro, label: Intro, type: text }, { name: photo, label: Photo, type: image } ]
+      - { name: teamPhoto, label: "Team photo (About page)", type: image }
+      - { name: teamPhotoCaption, label: Team photo caption, type: string }
+      - { name: aboutStory, label: "Our story (About page; leave a blank line between paragraphs)", type: text }
+      - name: apexCode
+        label: The Apex Code (rules)
+        type: object
+        list: true
+        fields:
+          - { name: title, label: Rule, type: string }
+          - { name: text, label: Explanation, type: text }
+      - name: faq
+        label: FAQ (About page)
+        type: object
+        list: true
+        fields:
+          - { name: question, label: Question, type: string }
+          - { name: answer, label: Answer, type: text }
+      - name: healthCenter
+        label: ACS Health Center
+        type: object
+        fields:
+          - { name: hours, label: Hours, type: string }
+          - { name: emergency, label: Emergency number, type: string }
+          - { name: phone, label: School phone, type: string }

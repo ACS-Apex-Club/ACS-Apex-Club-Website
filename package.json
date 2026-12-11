@@ -1,0 +1,12 @@
+{
+  "name": "acs-apex-club-site",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "build": "node scripts/build.mjs",
+    "preview": "npm run build && cd _site && python3 -m http.server 8000"
+  },
+  "dependencies": {
+    "sharp": "^0.35.6"
+  }
+}

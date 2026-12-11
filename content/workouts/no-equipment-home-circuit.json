@@ -1,0 +1,77 @@
+{
+  "name": "No-Equipment Home Circuit",
+  "featured": false,
+  "order": 2,
+  "image": "",
+  "featuring": "",
+  "level": "Beginner",
+  "equipment": "No equipment",
+  "daysPerWeek": "2–3 days / week",
+  "duration": "20–30 min",
+  "focus": "Strength & conditioning anywhere: home, holidays, exam season",
+  "summary": "Do every exercise back-to-back, rest 60–90 seconds, repeat for 3–4 rounds.",
+  "warmup": "2 min of jumping jacks or marching on the spot, plus 10 arm circles each way.",
+  "progression": "Add a round, slow every lowering phase to 3 seconds, or move to harder versions (decline push-ups, split squats).",
+  "exercises": [
+    {
+      "day": "",
+      "name": "Bodyweight Squat",
+      "sets": "1",
+      "reps": "15",
+      "rest": "—",
+      "cue": "Go as deep as you can while keeping your heels down.",
+      "image": "",
+      "video": ""
+    },
+    {
+      "day": "",
+      "name": "Push-Up",
+      "sets": "1",
+      "reps": "8–15",
+      "rest": "—",
+      "cue": "Hands on a bench or table if needed. Straight line head to heels.",
+      "image": "",
+      "video": ""
+    },
+    {
+      "day": "",
+      "name": "Glute Bridge",
+      "sets": "1",
+      "reps": "15",
+      "rest": "—",
+      "cue": "Drive through your heels, pause 1 second at the top.",
+      "image": "",
+      "video": ""
+    },
+    {
+      "day": "",
+      "name": "Reverse Lunge",
+      "sets": "1",
+      "reps": "10 / leg",
+      "rest": "—",
+      "cue": "Step back, drop straight down, keep your torso tall.",
+      "image": "",
+      "video": ""
+    },
+    {
+      "day": "",
+      "name": "Superman Hold",
+      "sets": "1",
+      "reps": "20s",
+      "rest": "—",
+      "cue": "Lift arms and legs a few cm; squeeze your back and glutes.",
+      "image": "",
+      "video": ""
+    },
+    {
+      "day": "",
+      "name": "Mountain Climbers",
+      "sets": "1",
+      "reps": "30s",
+      "rest": "60–90s",
+      "cue": "Hips level with your shoulders; quick feet.",
+      "image": "",
+      "video": ""
+    }
+  ]
+}

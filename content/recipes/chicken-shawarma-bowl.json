@@ -1,0 +1,35 @@
+{
+  "name": "Chicken Shawarma Bowl",
+  "featured": true,
+  "order": 1,
+  "image": "",
+  "description": "All the flavour of a shawarma sandwich with roughly double the protein. Cook a big batch on Sunday and you've got lunch sorted.",
+  "servings": 2,
+  "time": "30 min",
+  "kcal": 567,
+  "protein": 56,
+  "carbs": 53,
+  "fat": 14,
+  "tags": [
+    "High-protein",
+    "Meal-prep"
+  ],
+  "contains": [
+    "Dairy"
+  ],
+  "ingredients": [
+    "400 g chicken breast, thinly sliced",
+    "Shawarma spice: 1 tsp each cumin, paprika, coriander; ½ tsp each turmeric, cinnamon, black pepper; salt",
+    "1 tbsp olive oil + juice of 1 lemon",
+    "2 garlic cloves (1 for the chicken, 1 for the sauce)",
+    "300 g cooked rice (about 1½ cups)",
+    "150 g cucumber + 150 g tomato, chopped",
+    "Garlic yogurt sauce: 100 g Greek yogurt, 1 grated garlic clove, pinch of salt"
+  ],
+  "steps": [
+    "Toss the chicken with the spices, oil, lemon juice and 1 crushed garlic clove. Marinate 20 minutes (or overnight).",
+    "Cook in a very hot pan for 6–8 minutes until browned and cooked through (74 °C inside, no pink).",
+    "Stir the yogurt, grated garlic and salt together.",
+    "Split rice, chicken and salad between two bowls and finish with the sauce."
+  ]
+}

@@ -1,0 +1,21 @@
+{
+  "title": "End-of-Year Padel Tournament",
+  "type": "Tournament",
+  "status": "upcoming",
+  "start": "",
+  "end": "",
+  "dateLabel": "End of the school year · date TBA",
+  "location": "Location TBA",
+  "image": "",
+  "summary": "The Apex Club's flagship event. Teams of two battle it out on court to close the year, and club members run the whole thing: brackets, scores, check-in, photos and video.",
+  "details": [
+    "Padel is played in doubles, so find your partner early.",
+    "Format, rules and registration will be posted here first.",
+    "Club members can volunteer as organisers, scorekeepers or media crew."
+  ],
+  "registerUrl": "",
+  "volunteerUrl": "",
+  "liveEmbedUrl": "",
+  "matches": [],
+  "results": ""
+}

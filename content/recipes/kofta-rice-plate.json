@@ -1,0 +1,35 @@
+{
+  "name": "Kofta & Rice Plate",
+  "featured": false,
+  "order": 5,
+  "image": "",
+  "description": "Lean beef kofta, rice, salad and a cool yogurt sauce. A proper family-style dinner that also fits your macros.",
+  "servings": 4,
+  "time": "35 min",
+  "kcal": 475,
+  "protein": 35,
+  "carbs": 50,
+  "fat": 14,
+  "tags": [
+    "High-protein",
+    "Meal-prep"
+  ],
+  "contains": [
+    "Dairy"
+  ],
+  "ingredients": [
+    "500 g lean minced beef (90/10)",
+    "1 small onion (80 g), grated and squeezed dry",
+    "Handful of parsley (15 g), finely chopped",
+    "1 tsp baharat (seven spice), 1 tsp salt",
+    "600 g cooked rice",
+    "Salad: 150 g tomato + 150 g cucumber",
+    "Sauce: 200 g Greek yogurt + 1 crushed garlic clove"
+  ],
+  "steps": [
+    "Mix the beef, onion, parsley and spices with your hands; shape into 12 fingers.",
+    "Grill, or bake at 220 °C for 12–15 minutes, until cooked through (71 °C inside).",
+    "Stir the garlic into the yogurt; chop the salad.",
+    "Plate with rice. Keeps 3 days in the fridge."
+  ]
+}

@@ -1,0 +1,94 @@
+{
+  "joinUrl": "https://qrco.de/bh3XNo",
+  "email": "rmuasher.28@acsamman.edu.jo",
+  "instagram": "",
+  "tiktok": "",
+  "youtube": "",
+  "meetings": "",
+  "healthCenter": {
+    "hours": "Sunday – Thursday, 7:40 am – 4:00 pm",
+    "emergency": "0795799555",
+    "phone": "+962-6-581-3944"
+  },
+  "home": {
+    "intro": "A student-run club for anyone who wants to get stronger, eat smarter and compete. Whether you've never touched a barbell or you're chasing a new PR, there's a place for you here.",
+    "photo": ""
+  },
+  "pages": {
+    "live": {
+      "intro": "Tournaments, challenges and club news, updated as it happens. On event days, scores land here first.",
+      "photo": ""
+    },
+    "train": {
+      "intro": "Programs you can actually follow, a form cue for every exercise, and a log to track your progress. Pick one, run it for 8 weeks, and log every session.",
+      "photo": ""
+    },
+    "fuel": {
+      "intro": "Macro-friendly recipes, smarter picks for school days, and healthy dishes from around the world. You can't out-train a bad diet, and you can't grow on an empty one.",
+      "photo": ""
+    },
+    "learn": {
+      "intro": "Practical nutrition and wellbeing for students and athletes: one-page guides, what to do on sick days, and sources you can trust.",
+      "photo": ""
+    },
+    "create": {
+      "intro": "Design, video, be featured, and help build this website. The Apex media team makes everything the school sees from us.",
+      "photo": ""
+    },
+    "about": {
+      "intro": "The ACS Apex Club helps students train smart, eat well and compete, with honest, evidence-based information and a community that makes it easier to stay consistent.",
+      "photo": ""
+    }
+  },
+  "teamPhoto": "",
+  "teamPhotoCaption": "",
+  "aboutStory": "Apex started as the ACS Fitness & Nutrition website: a hub of recipes, student guides and trusted resources, built by Ramzi Muasher with support from the ACS Health Center.\n\nThe Apex Club takes that further. We still share nutrition you can trust, and now we train together, run events like the end-of-year padel tournament, and have a student media team that creates everything you see here.",
+  "apexCode": [
+    {
+      "title": "Form before weight",
+      "text": "Learn every movement with light weight first. Ego lifting is how people get hurt."
+    },
+    {
+      "title": "Food first",
+      "text": "Real meals do the heavy lifting. Talk to the Health Center before trying any supplement."
+    },
+    {
+      "title": "Zero PEDs. Ever.",
+      "text": "No steroids, SARMs or \"research chemicals\". They're not worth your health or your future."
+    },
+    {
+      "title": "Fuel, don't starve",
+      "text": "No crash diets or extreme cuts. Growing bodies need enough food to grow and perform."
+    },
+    {
+      "title": "Sleep is training",
+      "text": "Teens need 8–10 hours a night. Muscle is built while you recover, not while you scroll."
+    },
+    {
+      "title": "Log it, share it",
+      "text": "Track your training honestly to see real progress, then pass on what you learned."
+    }
+  ],
+  "faq": [
+    {
+      "question": "Do I need gym experience?",
+      "answer": "No. Start with the Apex Foundations program on the Train page and ask any member to check your form. Everyone started as a beginner."
+    },
+    {
+      "question": "Is it only for people who lift?",
+      "answer": "Not at all. Some members are here for the nutrition, some for padel and other sports, and some for the media team."
+    },
+    {
+      "question": "How do I join?",
+      "answer": "Scan the QR code on any Apex poster or tap any \"Join the club\" button on this site."
+    },
+    {
+      "question": "I have a question about my own diet or an injury. Who do I ask?",
+      "answer": "The ACS Health Center. The club shares general information; personal health questions belong with the professionals."
+    },
+    {
+      "question": "Can I help with the website?",
+      "answer": "Yes. Join the web team on the Create page. You'll learn real web skills and help run live updates on event days."
+    }
+  ]
+}

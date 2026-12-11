@@ -1,0 +1,137 @@
+{
+  "name": "Upper / Lower Split",
+  "featured": false,
+  "order": 3,
+  "image": "",
+  "featuring": "",
+  "level": "Intermediate",
+  "equipment": "Gym",
+  "daysPerWeek": "4 days / week",
+  "duration": "55–70 min",
+  "focus": "More volume for people who've trained consistently for 6+ months",
+  "summary": "Suggested week: Upper · Lower · Rest · Upper · Lower · Rest · Rest. Leave 1–2 reps in the tank on most sets.",
+  "warmup": "5 min cardio, then ramp up to your working weight on the first lift over 3–4 sets.",
+  "progression": "Main lifts: add 2.5 kg once you hit every set at the top of the range. Accessories: add reps first, then weight.",
+  "exercises": [
+    {
+      "day": "Upper",
+      "name": "Barbell Bench Press",
+      "sets": "4",
+      "reps": "5–8",
+      "rest": "2–3 min",
+      "cue": "Feet planted, bar to lower chest, press back over your shoulders. Use a spotter.",
+      "image": "",
+      "video": ""
+    },
+    {
+      "day": "Upper",
+      "name": "Chest-Supported Row",
+      "sets": "4",
+      "reps": "8–10",
+      "rest": "2 min",
+      "cue": "Chest stays on the pad; lead with your elbows.",
+      "image": "",
+      "video": ""
+    },
+    {
+      "day": "Upper",
+      "name": "Overhead Press",
+      "sets": "3",
+      "reps": "6–8",
+      "rest": "2 min",
+      "cue": "Squeeze glutes, head through once the bar passes your face.",
+      "image": "",
+      "video": ""
+    },
+    {
+      "day": "Upper",
+      "name": "Pull-Up (or Assisted)",
+      "sets": "3",
+      "reps": "6–10",
+      "rest": "2 min",
+      "cue": "Full hang to chin over bar. Use a band or machine if needed.",
+      "image": "",
+      "video": ""
+    },
+    {
+      "day": "Upper",
+      "name": "Incline Dumbbell Press",
+      "sets": "3",
+      "reps": "10–12",
+      "rest": "90s",
+      "cue": "Bench at 30°; elbows about 45° from your body.",
+      "image": "",
+      "video": ""
+    },
+    {
+      "day": "Upper",
+      "name": "DB Curl + Cable Pushdown",
+      "sets": "2",
+      "reps": "10–12 each",
+      "rest": "60s",
+      "cue": "Superset: go straight from one to the other.",
+      "image": "",
+      "video": ""
+    },
+    {
+      "day": "Lower",
+      "name": "Back Squat",
+      "sets": "4",
+      "reps": "5–8",
+      "rest": "2–3 min",
+      "cue": "Big breath and brace; knees track over toes; use safety pins.",
+      "image": "",
+      "video": ""
+    },
+    {
+      "day": "Lower",
+      "name": "Romanian Deadlift",
+      "sets": "3",
+      "reps": "6–10",
+      "rest": "2 min",
+      "cue": "Bar slides down your thighs; stop when your back wants to round.",
+      "image": "",
+      "video": ""
+    },
+    {
+      "day": "Lower",
+      "name": "Bulgarian Split Squat",
+      "sets": "3",
+      "reps": "8 / leg",
+      "rest": "90s",
+      "cue": "Most weight on the front foot; back foot just balances.",
+      "image": "",
+      "video": ""
+    },
+    {
+      "day": "Lower",
+      "name": "Lying Leg Curl",
+      "sets": "3",
+      "reps": "10–12",
+      "rest": "60s",
+      "cue": "Hips pressed into the pad; slow on the way down.",
+      "image": "",
+      "video": ""
+    },
+    {
+      "day": "Lower",
+      "name": "Standing Calf Raise",
+      "sets": "3",
+      "reps": "12–15",
+      "rest": "60s",
+      "cue": "Full stretch at the bottom, 1-second squeeze at the top.",
+      "image": "",
+      "video": ""
+    },
+    {
+      "day": "Lower",
+      "name": "Hanging Knee Raise",
+      "sets": "3",
+      "reps": "10–15",
+      "rest": "60s",
+      "cue": "Curl your pelvis up; don't just swing your legs.",
+      "image": "",
+      "video": ""
+    }
+  ]
+}

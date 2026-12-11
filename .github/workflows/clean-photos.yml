@@ -1,0 +1,39 @@
+# Whenever a photo is uploaded, strip hidden camera data (like GPS
+# location) and shrink huge photos, then save the cleaned copy.
+# The repository is public, so this protects members' privacy.
+name: Clean uploaded photos
+
+on:
+  push:
+    branches: [main]
+    paths: ["media/**"]
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: clean-photos
+  cancel-in-progress: false
+
+jobs:
+  clean:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci
+      - run: node scripts/clean-photos.mjs
+      - name: Save cleaned photos
+        run: |
+          if [ -n "$(git status --porcelain media)" ]; then
+            git config user.name "github-actions[bot]"
+            git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+            git add media
+            git commit -m "Clean photos: remove location data and resize"
+            git pull --rebase origin main
+            git push
+          fi

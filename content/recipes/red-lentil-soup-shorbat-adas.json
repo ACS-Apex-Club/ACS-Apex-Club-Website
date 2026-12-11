@@ -1,0 +1,34 @@
+{
+  "name": "Red Lentil Soup (Shorbat Adas)",
+  "featured": false,
+  "order": 8,
+  "image": "",
+  "description": "Cheap, warming and full of fibre. Add a couple of boiled eggs or some chicken on the side to push the protein up.",
+  "servings": 4,
+  "time": "35 min",
+  "kcal": 290,
+  "protein": 16,
+  "carbs": 48,
+  "fat": 5,
+  "tags": [
+    "Vegetarian",
+    "Budget",
+    "Meal-prep"
+  ],
+  "contains": [],
+  "ingredients": [
+    "250 g red lentils, rinsed",
+    "1 large onion (150 g), chopped",
+    "1 large carrot (150 g), chopped",
+    "2 garlic cloves",
+    "1 tbsp olive oil",
+    "1.2 L water or stock",
+    "1 tsp cumin, salt",
+    "Juice of 1 lemon, to serve"
+  ],
+  "steps": [
+    "Soften the onion, carrot and garlic in the oil for 5 minutes.",
+    "Add lentils, water and cumin. Simmer 20–25 minutes until the lentils fall apart.",
+    "Blend until smooth, season, and finish with lemon juice."
+  ]
+}

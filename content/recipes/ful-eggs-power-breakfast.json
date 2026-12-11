@@ -1,0 +1,38 @@
+{
+  "name": "Ful & Eggs Power Breakfast",
+  "featured": false,
+  "order": 3,
+  "image": "",
+  "description": "A Jordanian classic with eggs added for a complete-protein, fibre-heavy breakfast that keeps you full until lunch.",
+  "servings": 2,
+  "time": "15 min",
+  "kcal": 537,
+  "protein": 30,
+  "carbs": 65,
+  "fat": 18,
+  "tags": [
+    "Vegetarian",
+    "Breakfast",
+    "Budget"
+  ],
+  "contains": [
+    "Egg",
+    "Gluten"
+  ],
+  "ingredients": [
+    "1 can (400 g) ful medames",
+    "4 eggs",
+    "1 tbsp olive oil",
+    "Juice of 1 lemon",
+    "1 garlic clove, crushed",
+    "½ tsp cumin, salt",
+    "1 tomato (100 g), diced",
+    "2 small Arabic breads (about 64 g each)"
+  ],
+  "steps": [
+    "Boil the eggs for 7–9 minutes, depending how firm you like them.",
+    "Warm the ful with a splash of water; mash about half of it.",
+    "Stir in lemon juice, garlic, cumin and salt.",
+    "Top with tomato and the olive oil. Serve with the eggs and bread."
+  ]
+}

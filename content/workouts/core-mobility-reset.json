@@ -1,0 +1,77 @@
+{
+  "name": "Core & Mobility Reset",
+  "featured": false,
+  "order": 5,
+  "image": "",
+  "featuring": "",
+  "level": "All levels",
+  "equipment": "No equipment",
+  "daysPerWeek": "Rest days / after training",
+  "duration": "15 min",
+  "focus": "Move better, feel less stiff, protect your back",
+  "summary": "An easy session for rest days or after a lifting session. Slow and controlled: this is not a workout to rush.",
+  "warmup": "None needed. Just breathe slowly.",
+  "progression": "Hold the stretches a little longer and the planks a little longer each week.",
+  "exercises": [
+    {
+      "day": "",
+      "name": "Cat–Cow",
+      "sets": "1",
+      "reps": "10",
+      "rest": "—",
+      "cue": "Move one segment of your spine at a time.",
+      "image": "",
+      "video": ""
+    },
+    {
+      "day": "",
+      "name": "World's Greatest Stretch",
+      "sets": "1",
+      "reps": "5 / side",
+      "rest": "—",
+      "cue": "Lunge, elbow to instep, then rotate and reach up.",
+      "image": "",
+      "video": ""
+    },
+    {
+      "day": "",
+      "name": "90/90 Hip Switch",
+      "sets": "1",
+      "reps": "8 / side",
+      "rest": "—",
+      "cue": "Sit tall; rotate your knees side to side slowly.",
+      "image": "",
+      "video": ""
+    },
+    {
+      "day": "",
+      "name": "Bird Dog",
+      "sets": "2",
+      "reps": "8 / side",
+      "rest": "30s",
+      "cue": "Reach long; don't let your hips tip.",
+      "image": "",
+      "video": ""
+    },
+    {
+      "day": "",
+      "name": "Side Plank",
+      "sets": "2",
+      "reps": "20–30s / side",
+      "rest": "30s",
+      "cue": "Hips high, body in one line.",
+      "image": "",
+      "video": ""
+    },
+    {
+      "day": "",
+      "name": "Couch Stretch",
+      "sets": "1",
+      "reps": "45s / side",
+      "rest": "—",
+      "cue": "Squeeze the glute of the back leg to feel the front of the hip.",
+      "image": "",
+      "video": ""
+    }
+  ]
+}

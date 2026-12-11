@@ -1,0 +1,36 @@
+{
+  "name": "Tuna & Chickpea Power Salad",
+  "featured": false,
+  "order": 4,
+  "image": "",
+  "description": "Zero cooking, 44 g of protein, ten minutes. The ultimate after-practice lunch.",
+  "servings": 2,
+  "time": "10 min",
+  "kcal": 472,
+  "protein": 44,
+  "carbs": 37,
+  "fat": 16,
+  "tags": [
+    "High-protein",
+    "No-cook",
+    "Quick"
+  ],
+  "contains": [
+    "Fish",
+    "Dairy"
+  ],
+  "ingredients": [
+    "2 cans tuna in water, drained (about 240 g)",
+    "1 can chickpeas, drained and rinsed (about 240 g)",
+    "150 g cucumber + 150 g tomato, diced",
+    "½ small red onion (50 g), finely chopped",
+    "Handful of parsley (15 g), chopped",
+    "50 g feta, crumbled",
+    "Dressing: 1 tbsp olive oil, juice of 1 lemon, salt and pepper"
+  ],
+  "steps": [
+    "Chop the vegetables and parsley.",
+    "Combine with the tuna and chickpeas.",
+    "Whisk the dressing, pour over and toss. Top with feta."
+  ]
+}

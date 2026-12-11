@@ -1,0 +1,36 @@
+{
+  "name": "Peanut Butter Banana Shake",
+  "featured": false,
+  "order": 6,
+  "image": "",
+  "description": "Struggling to eat enough to grow? This is about 670 calories you can drink in two minutes, great after training.",
+  "servings": 1,
+  "time": "5 min",
+  "kcal": 672,
+  "protein": 35,
+  "carbs": 79,
+  "fat": 27,
+  "tags": [
+    "High-protein",
+    "Vegetarian",
+    "Quick",
+    "Post-training"
+  ],
+  "contains": [
+    "Peanuts",
+    "Dairy",
+    "Gluten (unless certified GF oats)"
+  ],
+  "ingredients": [
+    "300 ml milk",
+    "1 medium banana (frozen makes it thick)",
+    "2 tbsp peanut butter (32 g)",
+    "40 g rolled oats",
+    "100 g Greek yogurt",
+    "Ice"
+  ],
+  "steps": [
+    "Add everything to a blender.",
+    "Blend 45–60 seconds until smooth. Done."
+  ]
+}
