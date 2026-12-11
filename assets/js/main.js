@@ -482,7 +482,7 @@
     var story = $("#about-story"); if (story && S.aboutStory) story.innerHTML = paragraphs(S.aboutStory);
     var tp = $("#team-photo");
     if (tp) tp.innerHTML = S.teamPhoto
-      ? '<figure class="team-photo"><img src="' + esc(src(S.teamPhoto)) + '" alt="' + esc(S.teamPhotoCaption || "The Apex Club together") + '">' + (S.teamPhotoCaption ? "<figcaption>" + esc(S.teamPhotoCaption) + "</figcaption>" : "") + "</figure>"
+      ? '<figure class="team-photo"><a href="' + esc(src(S.teamPhoto)) + '" data-lightbox data-caption="' + esc(S.teamPhotoCaption || "") + '"><img src="' + esc(src(S.teamPhoto)) + '" alt="' + esc(S.teamPhotoCaption || "The Apex Club together") + '"></a>' + (S.teamPhotoCaption ? "<figcaption>" + esc(S.teamPhotoCaption) + "</figcaption>" : "") + "</figure>"
       : '<figure class="team-photo team-photo--empty">' + media("", "", "camera") + "<figcaption>Our club photo is coming soon.</figcaption></figure>";
     var t = $("#team-list");
     if (t) t.innerHTML = arr(C.team).slice().sort(byOrder).map(function (p) {

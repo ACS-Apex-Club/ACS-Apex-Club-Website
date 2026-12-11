@@ -395,8 +395,9 @@ details.expand[open] > summary::after { content: "–"; }
 
 /* About: team photo + member photos */
 .team-photo { margin: 0 0 28px; }
-.team-photo img { width: 100%; max-height: 560px; object-fit: cover; border-radius: var(--radius); }
-.team-photo figcaption { margin-top: 10px; font-size: .92rem; color: var(--slate); }
+.team-photo { text-align: center; }
+.team-photo img { width: auto; max-width: 100%; max-height: min(720px, 85vh); margin: 0 auto; border-radius: var(--radius); box-shadow: 12px 12px 0 var(--coral); }
+.team-photo figcaption { margin-top: 18px; font-size: .92rem; font-weight: 600; color: var(--slate); }
 .avatar--img { width: 96px; height: 96px; object-fit: cover; border-radius: 50%; display: block; margin-bottom: 14px; border: 3px solid var(--coral); }
 
 
